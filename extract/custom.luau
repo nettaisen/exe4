@@ -286,7 +286,7 @@ end
 -- UNITE button's label the same ROM's.
 function custom.custom(set: Set, names: AssetNames, chip_versions: { [number]: string }): CustomScreen
     local chip_arts = chip_art(set, names, chip_versions)
-    redrawn(chip_arts)
+    redrawn.chips(chip_arts)
     local rom = set.B4WE
     local function glyphs(p: Place, n: number): Tiles
         return gba.tiles(rom, at(rom, p), 0x40 * n)
