@@ -15,7 +15,7 @@ sample_33 = { program = 53, shift = -3 }
 sample_36 = { program = 6 }
 sample_39 = { program = 27, shift = -2 }
 sample_43 = { program = 71 }
-sample_44 = { program = 68, shift = 5 }
+sample_44 = { program = 68, shift = -7 } # a guitar's low string
 sample_47 = { program = 53, shift = -3 }
 sample_48 = { program = 60, shift = 9 }
 sample_49 = { program = 56, shift = 10 }
@@ -76,7 +76,7 @@ parts.t6 = { program = 60, shift = -12, role = "echo" }
 
 # Tournament battle.
 [songs.23]
-levels = { t2v1 = 79, t3v2 = 50, t4v3 = 63, t5v4 = 90, t5v5 = 93, t6v6 = 50, t6v7 = 60, drums = 98 }
+levels = { t2v1 = 79, t3v2 = 71, t4v3 = 63, t5v4 = 90, t5v5 = 93, t6v6 = 50, t6v7 = 60, drums = 98 }
 parts.t6 = { program = 60, shift = -12, role = "echo" }
 
 # Winner, special.
