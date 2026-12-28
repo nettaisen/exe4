@@ -24,6 +24,7 @@ local buttons = require("@exelib/extract/buttons")
 local hud = require("./hud")
 local versions = require("./versions")
 local cards = require("./cards")
+local redrawn = require("./redrawn")
 
 local at = place.at
 local pointer = place.pointer
@@ -251,8 +252,8 @@ local function chip_art(set: Set, names: AssetNames, chip_versions: { [number]: 
                 picture = { tiles = tiles, palette = if rom:holds(pal) then palette(rom, pal) else nil }
             end
         end
-        local art: ChipArt = { key = keys[id] :: string, picture = picture, version = chip_versions[id] :: string? }
-        table.insert(out, art)
+        local chip: ChipArt = { key = keys[id] :: string, picture = picture, version = chip_versions[id] :: string? }
+        table.insert(out, chip)
     end
     return out
 end
@@ -285,6 +286,7 @@ end
 -- UNITE button's label the same ROM's.
 function custom.custom(set: Set, names: AssetNames, chip_versions: { [number]: string }): CustomScreen
     local chip_arts = chip_art(set, names, chip_versions)
+    redrawn(chip_arts)
     local rom = set.B4WE
     local function glyphs(p: Place, n: number): Tiles
         return gba.tiles(rom, at(rom, p), 0x40 * n)
