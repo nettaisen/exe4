@@ -11,6 +11,7 @@
 # Every head is as large in its place: a face is 1.45 times as tall as the helmet and a figure 2.3 times, but no less than
 # 150 and 240, past which the picture shows how coarse it is. A figure in dark `smoke` has all of that let the stripes
 # through.
+# `white` is a pixel in each white part of a figure's own that has lines all about it, and so looks like its paper.
 # `name` is what a list headed Crosses or Souls calls it. A button of the custom screen
 # (`buttons`) has a picture by the version it is drawn for. `alternates` are the forms as Chaos Unison has them.
 
@@ -28,7 +29,7 @@ fire_soul = { picture = { set = "bn4", number = 66 }, middle = [810, 433], tall 
 thunder_soul = { picture = { set = "bn4", number = 78 }, middle = [952, 487], tall = 240, ground = 0xAD39D6, face = { middle = [952, 465], tall = 150 }, name = { en = "Thunder", ja = "サンダー", zh-Hans = "闪电", zh-Hant = "閃電" } }
 proto_soul = { picture = { set = "bn4", number = 99 }, middle = [870, 257], tall = 300, ground = 0xAD0000, face = { middle = [870, 230], tall = 188 }, name = { en = "Proto", ja = "ブルース", zh-Hans = "布鲁斯", zh-Hant = "布魯斯" } }
 number_soul = { picture = { set = "bn4", number = 85 }, middle = [940, 286], tall = 380, ground = 0xA5E742, face = { middle = [940, 252], tall = 240 }, name = { en = "Number", ja = "ナンバー", zh-Hans = "数字", zh-Hant = "數字" } }
-metal_soul = { picture = { set = "bn4", number = 88 }, middle = [1062, 296], tall = 310, ground = 0x9C9CB5, solid = true, face = { middle = [1062, 268], tall = 196 }, name = { en = "Metal", ja = "メタル", zh-Hans = "金属", zh-Hant = "金屬" } }
+metal_soul = { picture = { set = "bn4", number = 88 }, middle = [1062, 296], tall = 310, ground = 0x9C9CB5, solid = true, face = { middle = [1062, 268], tall = 196 }, name = { en = "Metal", ja = "メタル", zh-Hans = "金属", zh-Hant = "金屬" }, white = [[1001, 272]] }
 junk_soul = { picture = { set = "bn4", number = 96 }, middle = [975, 289], tall = 334, ground = 0xAD0000, face = { middle = [975, 259], tall = 210 }, name = { en = "Junk", ja = "ジャンク", zh-Hans = "废铁", zh-Hant = "廢鐵" } }
 aqua_soul = { picture = { set = "bn4", number = 82 }, middle = [1153, 259], tall = 322, ground = 0x0842B5, face = { middle = [1153, 230], tall = 204 }, name = { en = "Aqua", ja = "アクア", zh-Hans = "水", zh-Hant = "水" } }
 wood_soul = { picture = { set = "bn4", number = 92 }, middle = [970, 317], tall = 334, ground = 0x399C42, face = { middle = [970, 287], tall = 210 }, name = { en = "Wood", ja = "ウッド", zh-Hans = "木", zh-Hant = "木" } }
