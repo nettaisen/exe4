@@ -37,6 +37,7 @@ wood_soul = { picture = { set = "bn4", number = 92 }, middle = [970, 317], tall 
 # The navis whole, as the battle's banners and a match's result show them: each one's own head, its middle and how tall.
 [party]
 megaman = { picture = { set = "bn4", number = 59 }, head = { middle = [954, 198], tall = 172 } }
+dark_megaman = { picture = { set = "bn4", number = 62 }, head = { middle = [940, 305], tall = 126 }, smoke = true }
 
 # How far down its picture (0 to 1) the part is that is shown of a chip that dims the battle, a band as wide as the picture and about a
 # third as high; 0.35 for a chip not here.
