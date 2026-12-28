@@ -34,6 +34,10 @@ junk_soul = { picture = { set = "bn4", number = 96 }, middle = [975, 289], tall 
 aqua_soul = { picture = { set = "bn4", number = 82 }, middle = [1153, 259], tall = 322, ground = 0x0842B5, face = { middle = [1153, 230], tall = 204 }, name = { en = "Aqua", ja = "アクア", zh-Hans = "水", zh-Hant = "水" } }
 wood_soul = { picture = { set = "bn4", number = 92 }, middle = [970, 317], tall = 334, ground = 0x399C42, face = { middle = [970, 287], tall = 210 }, name = { en = "Wood", ja = "ウッド", zh-Hans = "木", zh-Hant = "木" } }
 
+# The navis whole, as the battle's banners and a match's result show them: each one's own head, its middle and how tall.
+[party]
+megaman = { picture = { set = "bn4", number = 59 }, head = { middle = [954, 198], tall = 172 } }
+
 # How far down its picture (0 to 1) the part is that is shown of a chip that dims the battle, a band as wide as the picture and about a
 # third as high; 0.35 for a chip not here.
 [dimming]
