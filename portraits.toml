@@ -4,7 +4,7 @@
 # A navi without an entry has its chip's picture. An entry is one of the collection's pictures (`Gallery::picture`): its
 # set and its number there. A scene is drawn as it is: `box` is the part shown (left, top, right, bottom), of which as
 # much is cut as the place shown in is too wide or too tall for, `focus` of it from the top. A figure is cut out of the
-# paper it is on, and drawn on stripes of `ground`: `middle` is the pixel at the place's middle, and `tall` how many
+# paper it is on, and drawn on stripes of `ground` (the color behind its face in the emotion window): `middle` is the pixel at the place's middle, and `tall` how many
 # are as tall as the place. Its glow, smoke or water lets the stripes through; a `solid` one has none, but light parts
 # that would. `face` is the closer part shown where only a small face goes, its head's middle and how many pixels are as
 # tall as that. `name` is what a list headed Crosses or Souls calls it. A button of the custom screen
@@ -13,21 +13,21 @@
 [navis]
 megaman = { picture = { set = "trophies", number = 6 }, box = [66, 80, 446, 446], focus = 0.12 }
 # (Not a navi of the content: MegaMan where he starts dark.)
-dark_megaman = { picture = { set = "bn4", number = 62 }, middle = [946, 332], tall = 216, ground = 0x40286E }
+dark_megaman = { picture = { set = "bn4", number = 62 }, middle = [946, 332], tall = 216, ground = 0x6B39B5 }
 
 [forms]
-roll_soul = { picture = { set = "bn4", number = 69 }, middle = [947, 344], tall = 254, ground = 0xCE4678, face = { middle = [950, 350], tall = 145 }, name = { en = "Roll", ja = "ロール", zh-Hans = "萝露", zh-Hant = "蘿露" } }
-guts_soul = { picture = { set = "bn4", number = 63 }, middle = [950, 278], tall = 260, ground = 0xBE462C, face = { middle = [950, 275], tall = 120 }, name = { en = "Guts", ja = "ガッツ", zh-Hans = "气力", zh-Hant = "氣力" } }
-wind_soul = { picture = { set = "bn4", number = 72 }, middle = [976, 221], tall = 217, ground = 0x545CBE, face = { middle = [985, 205], tall = 150 }, name = { en = "Wind", ja = "ウインド", zh-Hans = "风", zh-Hant = "風" } }
-search_soul = { picture = { set = "bn4", number = 75 }, middle = [974, 343], tall = 240, ground = 0x46966E, face = { middle = [962, 327], tall = 145 }, name = { en = "Search", ja = "サーチ", zh-Hans = "侦察", zh-Hant = "偵察" } }
-fire_soul = { picture = { set = "bn4", number = 66 }, middle = [915, 344], tall = 270, ground = 0x78303C, face = { middle = [825, 400], tall = 140 }, name = { en = "Fire", ja = "ファイア", zh-Hans = "火焰", zh-Hant = "火焰" } }
-thunder_soul = { picture = { set = "bn4", number = 78 }, middle = [950, 467], tall = 121, ground = 0x7850AA, face = { middle = [958, 470], tall = 90 }, name = { en = "Thunder", ja = "サンダー", zh-Hans = "闪电", zh-Hant = "閃電" } }
-proto_soul = { picture = { set = "bn4", number = 99 }, middle = [868, 219], tall = 224, ground = 0xD6823C, face = { middle = [875, 225], tall = 150 }, name = { en = "Proto", ja = "ブルース", zh-Hans = "布鲁斯", zh-Hant = "布魯斯" } }
-number_soul = { picture = { set = "bn4", number = 85 }, middle = [965, 261], tall = 244, ground = 0x3C8296, face = { middle = [950, 255], tall = 175 }, name = { en = "Number", ja = "ナンバー", zh-Hans = "数字", zh-Hant = "數字" } }
-metal_soul = { picture = { set = "bn4", number = 88 }, middle = [1018, 270], tall = 252, ground = 0x963C96, solid = true, face = { middle = [1065, 265], tall = 165 }, name = { en = "Metal", ja = "メタル", zh-Hans = "金属", zh-Hant = "金屬" } }
-junk_soul = { picture = { set = "bn4", number = 96 }, middle = [977, 303], tall = 215, ground = 0x328C8C, face = { middle = [975, 262], tall = 150 }, name = { en = "Junk", ja = "ジャンク", zh-Hans = "废铁", zh-Hant = "廢鐵" } }
-aqua_soul = { picture = { set = "bn4", number = 82 }, middle = [1072, 248], tall = 251, ground = 0x6EB4E6, face = { middle = [1150, 235], tall = 160 }, name = { en = "Aqua", ja = "アクア", zh-Hans = "水", zh-Hant = "水" } }
-wood_soul = { picture = { set = "bn4", number = 92 }, middle = [952, 287], tall = 226, ground = 0xD8A03C, face = { middle = [970, 280], tall = 125 }, name = { en = "Wood", ja = "ウッド", zh-Hans = "木", zh-Hant = "木" } }
+roll_soul = { picture = { set = "bn4", number = 69 }, middle = [947, 344], tall = 254, ground = 0xDE5252, face = { middle = [950, 350], tall = 145 }, name = { en = "Roll", ja = "ロール", zh-Hans = "萝露", zh-Hant = "蘿露" } }
+guts_soul = { picture = { set = "bn4", number = 63 }, middle = [950, 278], tall = 260, ground = 0xA54200, face = { middle = [950, 275], tall = 120 }, name = { en = "Guts", ja = "ガッツ", zh-Hans = "气力", zh-Hant = "氣力" } }
+wind_soul = { picture = { set = "bn4", number = 72 }, middle = [976, 221], tall = 217, ground = 0x399C42, face = { middle = [985, 205], tall = 150 }, name = { en = "Wind", ja = "ウインド", zh-Hans = "风", zh-Hant = "風" } }
+search_soul = { picture = { set = "bn4", number = 75 }, middle = [974, 343], tall = 240, ground = 0x844221, face = { middle = [962, 327], tall = 145 }, name = { en = "Search", ja = "サーチ", zh-Hans = "侦察", zh-Hant = "偵察" } }
+fire_soul = { picture = { set = "bn4", number = 66 }, middle = [915, 344], tall = 270, ground = 0xBD2108, face = { middle = [825, 400], tall = 140 }, name = { en = "Fire", ja = "ファイア", zh-Hans = "火焰", zh-Hant = "火焰" } }
+thunder_soul = { picture = { set = "bn4", number = 78 }, middle = [950, 467], tall = 121, ground = 0xAD39D6, face = { middle = [958, 470], tall = 90 }, name = { en = "Thunder", ja = "サンダー", zh-Hans = "闪电", zh-Hant = "閃電" } }
+proto_soul = { picture = { set = "bn4", number = 99 }, middle = [868, 219], tall = 224, ground = 0xAD0000, face = { middle = [875, 225], tall = 150 }, name = { en = "Proto", ja = "ブルース", zh-Hans = "布鲁斯", zh-Hant = "布魯斯" } }
+number_soul = { picture = { set = "bn4", number = 85 }, middle = [965, 261], tall = 244, ground = 0xA5E742, face = { middle = [950, 255], tall = 175 }, name = { en = "Number", ja = "ナンバー", zh-Hans = "数字", zh-Hant = "數字" } }
+metal_soul = { picture = { set = "bn4", number = 88 }, middle = [1018, 270], tall = 252, ground = 0x9C9CB5, solid = true, face = { middle = [1065, 265], tall = 165 }, name = { en = "Metal", ja = "メタル", zh-Hans = "金属", zh-Hant = "金屬" } }
+junk_soul = { picture = { set = "bn4", number = 96 }, middle = [977, 303], tall = 215, ground = 0xAD0000, face = { middle = [975, 262], tall = 150 }, name = { en = "Junk", ja = "ジャンク", zh-Hans = "废铁", zh-Hant = "廢鐵" } }
+aqua_soul = { picture = { set = "bn4", number = 82 }, middle = [1072, 248], tall = 251, ground = 0x0842B5, face = { middle = [1150, 235], tall = 160 }, name = { en = "Aqua", ja = "アクア", zh-Hans = "水", zh-Hant = "水" } }
+wood_soul = { picture = { set = "bn4", number = 92 }, middle = [952, 287], tall = 226, ground = 0x399C42, face = { middle = [970, 280], tall = 125 }, name = { en = "Wood", ja = "ウッド", zh-Hans = "木", zh-Hant = "木" } }
 
 # How far down its picture (0 to 1) the part is that is shown of a chip that dims the battle, a band as wide as the picture and about a
 # third as high; 0.35 for a chip not here.
