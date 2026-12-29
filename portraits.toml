@@ -17,6 +17,7 @@
 # `name` is what a list headed Crosses or Souls calls it. A button of the custom screen
 # (`buttons`) has a picture by the version it is drawn for. `alternates` are the forms as Chaos Unison has them.
 
+# The navis whole, as the battle's banners and a match's result show them: each one's own head, its middle and how tall.
 [navis]
 megaman = { picture = { set = "bn4", number = 58 }, head = { middle = [917, 167], tall = 170 }, ground = 0x63BDFF }
 # (Not a navi of the content: MegaMan where he starts dark.)
@@ -36,7 +37,24 @@ junk_soul = { picture = { set = "bn4", number = 96 }, middle = [975, 289], tall 
 aqua_soul = { picture = { set = "bn4", number = 82 }, middle = [1153, 259], tall = 322, ground = 0x0842B5, face = { middle = [1153, 230], tall = 204 }, name = { en = "Aqua", ja = "アクア", zh-Hans = "水", zh-Hant = "水" } }
 wood_soul = { picture = { set = "bn4", number = 92 }, middle = [970, 317], tall = 334, ground = 0x399C42, face = { middle = [970, 287], tall = 210 }, name = { en = "Wood", ja = "ウッド", zh-Hans = "木", zh-Hant = "木" } }
 
-# The navis whole, as the battle's banners and a match's result show them: each one's own head, its middle and how tall.
+# What a head on the battle's HP plates has of its own, by navi or form. `eyes` keep their colors in Full Synchro, where
+# the rest is blue: their ovals (the middle, half the width and half the height) on a plate 384 by 204, and the color
+# that tells them from what is about them. `zoom` is for a head small in its helmet.
+[plates]
+dark_megaman = { eyes = { color = "red", at = [[227, 101, 8, 13]] } }
+megaman = { eyes = { color = "plain_green", at = [[192, 88, 72, 24]] } }
+aqua_soul = { eyes = { color = "green", at = [[166, 104, 9, 13], [143, 117, 4, 8]] } }
+fire_soul = { eyes = { color = "green", at = [[222, 91, 11, 13], [178, 115, 10, 7]] } }
+guts_soul = { eyes = { color = "green", at = [[173, 84, 11, 16], [231, 105, 9, 10]] } }
+junk_soul = { eyes = { color = "green", at = [[165, 115, 11, 13], [224, 134, 10, 5]] } }
+metal_soul = { eyes = { color = "green", at = [[181, 95, 11, 14], [230, 115, 13, 9]] } }
+proto_soul = { eyes = { color = "any", at = [[187, 99, 8, 11]] } }
+roll_soul = { eyes = { color = "green", at = [[183, 95, 10, 14], [212, 123, 8, 8]] } }
+search_soul = { eyes = { color = "any", at = [[201, 102, 8, 12], [167, 120, 4, 7]] } }
+thunder_soul = { eyes = { color = "green", at = [[188, 97, 9, 13], [225, 111, 6, 8]] } }
+wind_soul = { eyes = { color = "green", at = [[218, 102, 8, 14]] } }
+wood_soul = { eyes = { color = "green", at = [[187, 88, 10, 14], [143, 99, 7, 10]] } }
+
 # How far down its picture (0 to 1) the part is that is shown of a chip that dims the battle, a band as wide as the picture and about a
 # third as high; 0.35 for a chip not here.
 [dimming]
