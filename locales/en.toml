@@ -190,9 +190,9 @@ language = "en"
 "propeller_bomb_3" = { name = "PropBom3", long_name = "Propeller Bomb 3", description = "Rushing\ncauses an\nexplosion" }
 "tornado" = { name = "Tornado", long_name = "Tornado", description = "Creates 8\nwhirlwind\nahead" }
 "static" = { name = "Static", long_name = "Static", description = "A static\nblast 2sq\nahead" }
-"burnerman" = { name = "BurnMan", long_name = "BurnerMan", description = "3-direct\nburnr fry\n2 ahead!" }
-"burnerman_sp" = { name = "BurnMnSP", long_name = "BurnerMan SP", description = "3-direct\nburnr fry\n2 ahead!" }
-"burnerman_ds" = { name = "BurnMnDS", long_name = "BurnerMan DS", description = "3-direct\nburnr fry\n2 ahead!" }
+"burnerman" = { name = "BurnMan", long_name = "BurnMan", description = "3-direct\nburnr fry\n2 ahead!" }
+"burnerman_sp" = { name = "BurnMnSP", long_name = "BurnMan SP", description = "3-direct\nburnr fry\n2 ahead!" }
+"burnerman_ds" = { name = "BurnMnDS", long_name = "BurnMan DS", description = "3-direct\nburnr fry\n2 ahead!" }
 "grab_revenge" = { name = "GrabRvng", long_name = "Grab Revenge", description = "Retaliate\nstolen\npanels!" }
 "grab_banish" = { name = "GrabBnsh", long_name = "Grab Banish", description = "Retaliate\nstolen\npanels!" }
 "custom_sword" = { name = "CustSwrd", long_name = "Custom Sword", description = "Cust\nGauge=\nAtk Str" }
