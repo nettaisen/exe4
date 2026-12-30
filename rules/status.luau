@@ -255,7 +255,8 @@ local status = {
         chip_destruction = "hand",
         -- EXE4's emotions (0x0800F49C, in its order: the first that holds is the side's): in a soul (NaviStats +0x24,
         -- neither 0 nor 15) the soul's (its face the soul form's); angry (AIData +0x2E, anger's ticks); a mood of 0
-        -- (the dark MegaMan's: evil); Full Synchro (0xFF); a mood under 65 worried; else normal. Its setter
+        -- (the dark MegaMan's: evil); Full Synchro (0xFF); a mood under 65 worried; else normal.
+        -- (The other navis are never worried, nettai's own: it does nothing but keep MegaMan from Double Soul.) Its setter
         -- (0x0800F4DE) leaves a mood of 0, and anger's end goes through it (0x0800C608).
         emotion = {
             mood_held = "at_zero",
@@ -265,7 +266,7 @@ local status = {
                 { emotion = "angry", when = { { angry = true } } },
                 { emotion = "evil", when = { { mood = 0 } } },
                 { emotion = "full_synchro", when = { { mood = Mood.full_synchro } } },
-                { emotion = "worried", when = { { mood_below = 65 } } },
+                { emotion = "worried", when = { { mood_below = 65, changes_form = true } } },
                 { emotion = "normal" },
             },
             -- What the framework does by them: Full Synchro and anger double the next damaging chip (0x0800D54E), Full
