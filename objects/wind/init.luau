@@ -196,24 +196,21 @@ function wind.pushes(navi: Object): boolean
     return slot.object ~= nil and slot.source == "navi" and battle.player(navi.alliance) == navi and not state(slot.object).pulls
 end
 
--- `side`'s wind, if a navi's blows, pulls from its next gust on, or pushes: true if one does.
-function wind.turn(side: number, pulls: boolean): boolean
+-- Whether `side`'s wind pulls, if a navi's blows (nil: none does).
+function wind.navi_pulls(side: number): boolean?
     local slot = winds.of(side)
     if slot.object == nil or slot.source ~= "navi" then
-        return false
+        return nil
     end
-    state(slot.object).pulls = pulls
-    return true
+    return state(slot.object).pulls
 end
 
--- `side`'s wind ends, if a navi's blows: true if one did.
-function wind.stop(side: number): boolean
+-- `side`'s wind ends, if a navi's blows.
+function wind.stop(side: number)
     local slot = winds.of(side)
-    if slot.object == nil or slot.source ~= "navi" then
-        return false
+    if slot.object ~= nil and slot.source == "navi" then
+        slot.object:enter_destroy()
     end
-    slot.object:enter_destroy()
-    return true
 end
 
 return wind

@@ -1,8 +1,8 @@
 --!strict
--- WindMan's wind (objects/wind, as WindSoul's), which he has one of at a time (+0x60). B+Left turns it on and off
--- (EXE4.5's commands turn it on, one way each), and nothing else does. It pulls (`gale.fan`) or pushes (`gale.wind`):
--- Y puts the other on (rules/charge_switch). It ends by itself after 300 ticks, and with him: nettai's limit, for the
--- original's blows until his next.
+-- WindMan's wind (objects/wind, as WindSoul's), which he has one of at a time (+0x60). B+Left starts the one
+-- that is on, which pulls (`gale.fan`) or pushes (`gale.wind`), in place of the other if that blows, as EXE4.5's two
+-- commands do; the same one again ends it, which is nettai's own. Y only chooses (rules/charge_switch). It ends by itself
+-- after 300 ticks, and with him: nettai's limit, for the original's blows until his next.
 
 local other_navi = require("../other_navi")
 local wind = require("../../objects/wind")
@@ -11,7 +11,7 @@ local gale = {}
 
 local TICKS = 300
 
--- (No wind while a fan of his side's blows.) He waves it on or off (animation 16) and stands again after 15 ticks.
+-- (No wind while a fan of his side's blows.) He waves (animation 16) and stands again after 15 ticks.
 gale.action = new.action {
     id = "windman/gale/action",
     state = { timer = schema.i16 },
@@ -21,10 +21,10 @@ gale.action = new.action {
             me:set_animation(16)
             s.timer = 15
             -- (As EXE4.5's, a wind costs where one starts.)
-            if
-                not wind.stop(me.alliance)
-                and wind.navi(me, { pulls = me.back_special_weapon == gale.fan, ticks = TICKS })
-            then
+            local pulls = me.back_special_weapon == gale.fan
+            if wind.navi_pulls(me.alliance) == pulls then
+                wind.stop(me.alliance)
+            elseif wind.navi(me, { pulls = pulls, ticks = TICKS }) then
                 me.back_special_cooldown = other_navi.BACK_SPECIAL_TICKS
             end
         end
