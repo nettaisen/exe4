@@ -20,6 +20,20 @@
 # The navis whole, as the battle's banners and a match's result show them: each one's own head, its middle and how tall.
 [navis]
 megaman = { picture = { set = "bn4", number = 58 }, head = { middle = [917, 167], tall = 170 }, ground = 0x63BDFF }
+windman = { picture = { set = "bn4", number = 103 }, head = { middle = [922, 215], tall = 110 }, ground = 0x4AAD29 }
+searchman = { picture = { set = "bn4", number = 108 }, head = { middle = [895, 305], tall = 130 }, ground = 0x527B8C }
+protoman = { picture = { set = "bn4", number = 121 }, head = { middle = [890, 232], tall = 145 }, ground = 0x7B63D6 }
+junkman = { picture = { set = "bn4", number = 117 }, head = { middle = [955, 470], tall = 240 }, ground = 0x84A521 }
+aquaman = { picture = { set = "bn4", number = 113 }, head = { middle = [962, 525], tall = 335 }, ground = 0xC6524A, solid = true }
+# (EXE5's, as EXE4 has none of him.)
+numberman = { picture = { set = "bn5", number = 136 }, head = { middle = [895, 180], tall = 200 }, ground = 0xA5638C }
+# (The first volume's, which has the only ones of them whole.)
+roll = { picture = { file = "portraits/roll.png" }, head = { middle = [1010, 170], tall = 155 }, ground = 0x9CD63A }
+gutsman = { picture = { file = "portraits/gutsman.png" }, head = { middle = [985, 205], tall = 205 }, ground = 0x3B7BD6 }
+fireman = { picture = { file = "portraits/fireman.png" }, head = { middle = [985, 262], tall = 130 }, ground = 0x5A4AC6 }
+thunderman = { picture = { file = "portraits/thunderman.png" }, head = { middle = [1010, 280], tall = 90 }, ground = 0xA5943A }
+metalman = { picture = { file = "portraits/metalman.png" }, head = { middle = [1090, 320], tall = 160 }, ground = 0x4AA5DE }
+woodman = { picture = { file = "portraits/woodman.png" }, head = { middle = [885, 225], tall = 200 }, ground = 0x3AADEF }
 # (Not a navi of the content: MegaMan where he starts dark.)
 dark_megaman = { picture = { set = "bn4", number = 62 }, head = { middle = [940, 305], tall = 126 }, ground = 0x6B39B5, smoke = true }
 
@@ -42,6 +56,17 @@ wood_soul = { picture = { set = "bn4", number = 92 }, middle = [970, 317], tall 
 # that tells them from what is about them. `zoom` is for a head small in its helmet.
 [plates]
 dark_megaman = { eyes = { color = "red", at = [[227, 101, 8, 13]] } }
+roll = { eyes = { color = "green", at = [[191, 95, 11, 15], [236, 96, 8, 12]] } }
+gutsman = { eyes = { color = "green", at = [[173, 63, 9, 9], [209, 63, 9, 9]] } }
+windman = { mirrored = true, eyes = { color = "yellow", at = [[191, 79, 12, 9], [218, 88, 6, 5]] } }
+searchman = { mirrored = true, eyes = { color = "red", at = [[212, 94, 7, 6]] } }
+fireman = { mirrored = true, eyes = { color = "any", at = [[193, 79, 10, 7], [218, 85, 5, 7]] } }
+thunderman = { eyes = { color = "green", at = [[167, 66, 12, 9], [208, 66, 16, 9]] } }
+numberman = { eyes = { color = "yellow", at = [[176, 117, 13, 13], [210, 115, 13, 13]] } }
+metalman = { mirrored = true, eyes = { color = "any", at = [[188, 95, 6, 4], [216, 91, 7, 4]] } }
+junkman = { eyes = { color = "yellow", at = [[158, 86, 14, 13], [213, 83, 14, 13], [185, 75, 6, 6]] } }
+aquaman = { eyes = { color = "any", at = [[167, 90, 9, 16], [214, 90, 9, 16]] } }
+woodman = { mirrored = true, eyes = { color = "yellow", at = [[216, 100, 8, 8], [182, 92, 8, 8]] } }
 megaman = { eyes = { color = "plain_green", at = [[192, 88, 72, 24]] } }
 aqua_soul = { eyes = { color = "green", at = [[166, 104, 9, 13], [143, 117, 4, 8]] } }
 fire_soul = { eyes = { color = "green", at = [[222, 91, 11, 13], [178, 115, 10, 7]] } }
