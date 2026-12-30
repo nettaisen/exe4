@@ -1,7 +1,7 @@
 --!strict
--- WindMan's wind (objects/wind, as WindSoul's), which he has one of at a time (+0x60). His charged moves start it anew,
--- and B+Left turns it on and off (`windman/gale`: EXE4.5's commands turn it on, one way each). It ends by itself after
--- 300 ticks, and with him: nettai's limit, for the original's blows until his next.
+-- WindMan's wind (objects/wind, as WindSoul's), which he has one of at a time (+0x60). B+Left turns it on and off
+-- (`windman/gale`: EXE4.5's commands turn it on, one way each), and nothing else does. It ends by itself after 300
+-- ticks, and with him: nettai's limit, for the original's blows until his next.
 
 local other_navi = require("../other_navi")
 local wind = require("../../objects/wind")
@@ -10,12 +10,8 @@ local gale = {}
 
 local TICKS = 300
 
--- Start it anew: toward him (`pulls`) or away. (None while a fan of his side's blows.)
-function gale.start(navi: Object, pulls: boolean)
-    wind.navi(navi, { pulls = pulls, ticks = TICKS })
-end
-
--- On, it pulls, as his tornados' does. He waves it on or off (animation 16) and stands again after 15 ticks.
+-- On, it pulls. (None while a fan of his side's blows.) He waves it on or off (animation 16) and stands again after
+-- 15 ticks.
 gale.action = new.action {
     id = "windman/gale/action",
     state = { timer = schema.i16 },
@@ -25,7 +21,7 @@ gale.action = new.action {
             me:set_animation(16)
             s.timer = 15
             if not wind.stop(me.alliance) then
-                gale.start(me, true)
+                wind.navi(me, { pulls = true, ticks = TICKS })
             end
         end
         s.timer -= 1

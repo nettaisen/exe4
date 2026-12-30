@@ -1,10 +1,10 @@
 --!strict
 -- WindMan's second charged move (`windman/propeller_bombs`, docs/design/exe4-navis.md §4.3): two propeller bombs (action
--- 0x41, 0x080F0C9E; the bomb, attack object #0x65, 0x080D9FA0), at a damage and charge time of nettai's own. His wind
--- blows, either way by chance, and he throws one bomb that goes up his column and one that goes down.
+-- 0x41, 0x080F0C9E; the bomb, attack object #0x65, 0x080D9FA0), at a damage and charge time of nettai's own. He
+-- throws one bomb that goes up his column and one that goes down. (The original turns his wind on first, either way by
+-- chance, and waits 20 ticks: here the wind is B+Left's alone, ./gale.)
 
 local collision = require("../../rules/collision")
-local gale = require("./gale")
 local other_navi = require("../other_navi")
 local rock = require("../../lib/rock")
 local sparks = require("../../lib/sparks")
@@ -222,8 +222,7 @@ propeller_bombs.action = new.action {
         if me.step_init == 0 then
             me.step_init = 4
             if step == START then
-                gale.start(me, bit32.band(battle.rng_positive(), 1) ~= 0)
-                s.timer = 20
+                s.timer = 1
             elseif step == STAND then
                 s.timer = 40
             else

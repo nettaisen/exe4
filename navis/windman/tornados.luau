@@ -1,10 +1,10 @@
 --!strict
 -- WindMan's first charged move (`windman/tornados`, docs/design/exe4-navis.md §4.3): his tornados (action 0x42,
--- 0x080F0DC4; the tornado, attack object #0x67, 0x080DA430), at a damage and charge time of nettai's own. His wind
--- blows, pulling, and 50 ticks on he sets three tornados off (animation 16), 45 ticks apart.
+-- 0x080F0DC4; the tornado, attack object #0x67, 0x080DA430), at a damage and charge time of nettai's own. He sets three
+-- tornados off (animation 16), 45 ticks apart. (The original turns his wind on first and waits 50 ticks: here the wind is
+-- B+Left's alone, ./gale.)
 
 local collision = require("../../rules/collision")
-local gale = require("./gale")
 local other_navi = require("../other_navi")
 
 local tornados = {}
@@ -225,8 +225,7 @@ tornados.action = new.action {
     update = function(me: Object, s: State)
         local step = me.step
         if step == START then
-            gale.start(me, true)
-            s.timer = 50
+            s.timer = 0
             me.attack_count = TORNADOS
             me.step = WAIT
             return
