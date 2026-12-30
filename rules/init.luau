@@ -232,6 +232,8 @@ local rules: Rules = {
         -- (+0x60).
         water_guns = schema.array(schema.object, 2),
         one_water_gun = schema.bool,
+        -- WindMan's wind blows away from him (navis/windman/gale).
+        wind_pushes = schema.bool,
     },
     -- Its own actions, which reach its state: the souls' changes and the revert (./souls).
     actions = souls.actions,

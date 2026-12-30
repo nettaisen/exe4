@@ -4,7 +4,7 @@
 -- sprite (08-03, 0x08017F98), his element (none: his enemy record's), his move lag (4 for every navi a player operates,
 -- 0x0800C3ED), his banners (0x08008548), his palettes a version (0x0800B9B1) and his identity. He wears two swirls (his
 -- init, 0x0800DB72: actor #0x5C twice, at +0x64 and +0x68), and so does an image of him. He charges tornados (./tornados)
--- or propeller bombs (./propeller_bombs), and B+Left turns his wind on and off (./gale).
+-- or propeller bombs (./propeller_bombs), B+Left turns his wind on and off, and Y turns it around (./gale).
 
 local buster = require("./megaman/weapons/buster")
 local gale = require("@self/gale")
