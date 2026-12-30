@@ -38,7 +38,7 @@ local SAME_ROW = {
 -- by a draw (0x080DFF34).
 local STANDS, LOOSE_HP = 20, 10
 -- How many of its sprite's steps its standing animation lasts (its last frame's flag, 0x080DFED0).
-local STANDING_STEPS = 8
+local STANDING_STEPS = 7
 local LOOSE_SPEED = 0xC000
 local SPEEDS = { 0x2_0000, 0x3_0000, 0x3_C000 }
 local STANDING, SLIDING = 0x0, 0x4
@@ -146,7 +146,6 @@ local function init(me: Object)
     sprite.shadow = Shadow.ground
     me.anim, me.anim_loaded = 0, 0
     sprite:set_animation(0)
-    sprite:step()
     sprite.palette = 0
     sprite:face_side(bit32.band(battle.rng(), 1))
     me:set_coordinates_from_panel()
