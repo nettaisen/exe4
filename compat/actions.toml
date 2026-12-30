@@ -267,6 +267,8 @@
 "searchman/seek_bombs/action" = 0x3B
 "fireman/flamethrower/action" = 0x4B
 "fireman/tower/action" = 0x4C
+"thunderman/lightning/action" = 0x56
+"thunderman/bolt/action" = 0x57
 "guard_1/action" = 0x25
 "guard_2/action" = 0x25
 "guard_3/action" = 0x25

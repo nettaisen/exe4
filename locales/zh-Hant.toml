@@ -757,6 +757,8 @@ language = "zh-Hant"
 "searchman/seek_bombs" = "搜索炸彈"
 "fireman/flamethrower" = "火焰噴射"
 "fireman/tower" = "火焰塔"
+"thunderman/lightning" = "閃電"
+"thunderman/bolt" = "雷霆電光"
 
 [emotions]
 "full_synchro" = "完全同步"

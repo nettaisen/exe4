@@ -51,7 +51,6 @@ local function cloud_init(me: Object)
     sprite.shadow = Shadow.ground
     me.anim, me.anim_loaded = 0, 0
     sprite:set_animation(0)
-    sprite:step()
     sprite:face(me)
     local p = me.pos
     me.pos = Vec3.new(p.x, p.y, 0)

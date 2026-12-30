@@ -757,6 +757,8 @@ language = "zh-Hans"
 "searchman/seek_bombs" = "搜索炸弹"
 "fireman/flamethrower" = "火焰喷射"
 "fireman/tower" = "火焰塔"
+"thunderman/lightning" = "闪电"
+"thunderman/bolt" = "雷霆电光"
 
 [emotions]
 "full_synchro" = "完全同步"

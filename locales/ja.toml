@@ -773,6 +773,8 @@ language = "ja"
 "searchman/seek_bombs" = "サーチボム"
 "fireman/flamethrower" = "ファイアブレス"
 "fireman/tower" = "ファイアタワー"
+"thunderman/lightning" = "ライトニング"
+"thunderman/bolt" = "サンダーボルト"
 
 # The words of the battle's lettered pictures, by picture (en.toml says what this is): the Japanese ROMs' words. Those
 # the four ROMs of the game show alike are the English words in both languages (BATTLE START!, PAUSE, CUSTOM); the
