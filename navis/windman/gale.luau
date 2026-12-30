@@ -20,8 +20,12 @@ gale.action = new.action {
             me.step_init = 4
             me:set_animation(16)
             s.timer = 15
-            if not wind.stop(me.alliance) then
-                wind.navi(me, { pulls = me.back_special_weapon == gale.fan, ticks = TICKS })
+            -- (As EXE4.5's, a wind costs where one starts.)
+            if
+                not wind.stop(me.alliance)
+                and wind.navi(me, { pulls = me.back_special_weapon == gale.fan, ticks = TICKS })
+            then
+                me.back_special_cooldown = other_navi.BACK_SPECIAL_TICKS
             end
         end
         s.timer -= 1

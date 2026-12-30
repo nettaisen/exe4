@@ -24,6 +24,10 @@ function other_navi.charge_ticks(time: number): { number }
     return ticks
 end
 
+-- The ticks between two uses of a B+Left special (WindMan's wind, ProtoMan's guard), nettai's own: EXE4.5's cost 0xB00
+-- of a gauge of the side's (0x0802428A), which fills by 25 a tick from empty (0x08025260).
+other_navi.BACK_SPECIAL_TICKS = 113
+
 export type ChargedAttack = {
     -- Its damage at Attack 1, and what each level of Attack after adds.
     damage: number,

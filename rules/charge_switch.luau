@@ -8,6 +8,7 @@
 
 local gale = require("../navis/windman/gale")
 local navi_status = require("@exelib/navi_status")
+local other_navi = require("../navis/other_navi")
 local wind = require("../objects/wind")
 
 -- What the player alone hears as either switches: a soul's change's, as the navi switch of EXE5's party battle has
@@ -25,11 +26,17 @@ local function charge_switch(side: number, place: number)
     local weapons = stats.navi.weapons :: FormWeapons
     if place == 2 then
         if weapons.second_back_special then
+            -- (To turn the wind that blows is a use of it: EXE4.5's other command.)
+            if navi.back_special_cooldown ~= 0 then
+                return
+            end
             local special = if stats.back_special_weapon == weapons.back_special
                 then weapons.second_back_special
                 else weapons.back_special
             stats.back_special_weapon, navi.back_special_weapon = special, special
-            wind.turn(side, special == gale.fan)
+            if wind.turn(side, special == gale.fan) then
+                navi.back_special_cooldown = other_navi.BACK_SPECIAL_TICKS
+            end
             battle.play_sound_for(side, SWITCHED)
             return
         end
