@@ -10,8 +10,9 @@ local gale = require("../navis/windman/gale")
 local navi_status = require("@exelib/navi_status")
 local wind = require("../objects/wind")
 
--- What the player alone hears as either switches.
-local SWITCHED = asset.sound("custom_cursor")
+-- What the player alone hears as either switches: a soul's change's, as the navi switch of EXE5's party battle has
+-- EXE5's.
+local SWITCHED = asset.sound("soul_change")
 
 -- The rules' `charge_switch`: the move at `place` on, or what his Y does (2). Not while a chip dims the battle, nor once
 -- it is over.
