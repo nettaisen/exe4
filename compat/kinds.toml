@@ -554,3 +554,5 @@
 "numberman/ball" = { pool = "attack", index = 0x0C, scratch_position = true }
 "junkman/press" = { pool = "attack", index = 0x98, scratch_position = true }
 "junkman/press_behind" = { pool = "attack", index = 0x9B, scratch_position = true }
+"aquaman/shot" = { pool = "attack", index = 0x23 }
+"aquaman/set_water_gun" = { pool = "attack", index = 0x27, scratch_position = true }

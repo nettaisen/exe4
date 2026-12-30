@@ -246,6 +246,7 @@ roll_step = 0x096  # Roll's move (action 0x2E, 0x080EFC80) and her summon (actio
 program_advance = 0x097  # the Program Advance animation's Program Advance (0x0801E83A)
 heal = 0x09a  # HP recovered: the heal (0x0800ABCA)
 flame_line = 0x09d  # a FlmLine's flame rising: attack 0x19's init (0x080CFFF8)
+aquaman_shot = 0x09e  # AquaMan's shot: attack 0x23's init (0x080D12E0)
 bubble_burst = 0x09f  # a Bubbler's bullet's burst: bullet rows 4 to 7 and 13 (0x080CF3DC)
 tops = 0x0a0  # TopMan's tops appearing: attack 0x29's init (0x080D1E7A); AquaMan's water gun's: attack 0x33 (0x080D352C); MetlGer's gear set: effect 0x49 (0x080E72B8)
 water_gun = 0x0a1  # AquaMan's water gun spraying: attack 0x33 (0x080D361C)

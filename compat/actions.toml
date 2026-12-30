@@ -253,6 +253,8 @@
 "numberman/die/action" = 0x50
 "numberman/balls/action" = 0x4E
 "junkman/press/action" = 0x6F
+"aquaman/shot/action" = 0x52
+"aquaman/water_gun/action" = 0x54
 "roll/arrow/action" = 0x2D
 "gutsman/hammer/action" = 0x44
 "gutsman/punch/action" = 0x45
