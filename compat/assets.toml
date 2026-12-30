@@ -172,6 +172,7 @@ metalman_fist = "10-39"  # MetalMan's fist: the follow effect's look 5 (0x080E58
 junkman_press = "10-3a"  # JunkMan's press: attack 0x98's init (0x080E01AC)
 junkman_scrap = "10-3b"  # the junk JunkMan throws: attack 0x97's init (0x080DFFAC)
 junkman_junk = "10-3c"  # the junk that comes down beside JunkMan: attack 0x96's init (0x080DFD74)
+woodman_leaf = "10-3d"  # WoodMan's leaf: the flying shot's rows 16 to 18 (0x080CE5B0)
 laserman_silhouette = "10-3e"  # LaserMan's silhouette, the afterimage's sprite (effect 0x28) as PrixPowr shows it: where its VideoMan projects him (0x080CBC62) and where its LaserMan was (0x080CBE0E)
 explosion = "14-00"  # hit spark 0x0B (0x080E2090; EXE5's row 0x0B)
 impact = "14-01"  # hit spark 7 (0x080E2090; EXE5's row 7)

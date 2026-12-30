@@ -151,23 +151,39 @@ tower.kind = new.kind {
     end,
 }
 
--- 0x080CE074: a tower on (x, y) of WoodMan's side, his, with `element` and his damage word, hit modifier 1, running
--- while dimmed; rising with its sound if `sounds`. (Its position is the spawner's registers: the row, the element and
--- 0.)
-function tower.spawn(woodman: Object, x: number, y: number, element: Element, sounds: boolean): Object?
-    local o = battle.spawn(tower.kind, Vec3.new(y, element.byte, 0))
+-- 0x080CE052: a tower on (x, y) of WoodMan's side, his; rising with its sound if `sounds`. (Its position is the
+-- spawner's registers: the row, the element and 0.)
+function tower.raise(
+    woodman: Object,
+    x: number,
+    y: number,
+    spec: { element: Element, damage: number, hit_mod: HitModifier, sounds: boolean }
+): Object?
+    local o = battle.spawn(tower.kind, Vec3.new(y, spec.element.byte, 0))
     if not o then
         return nil
     end
     o.panel_x, o.panel_y = x, y
-    o.element = element
+    o.element = spec.element
     o.alliance = woodman.alliance
-    o.damage_word = woodman.damage_word
+    o.damage_word = spec.damage
     o.related1 = woodman
-    o.run_while_dimmed = true
     local s = o.state :: State
-    s.hit_mod, s.sounds = hit_modifier.byte({ flinch = true }), sounds
+    s.hit_mod, s.sounds = hit_modifier.byte(spec.hit_mod), spec.sounds
     return o
+end
+
+-- 0x080CE074: his chips' WoodMan's, of `element` and his damage word, hit modifier 1, running while dimmed.
+function tower.spawn(woodman: Object, x: number, y: number, element: Element, sounds: boolean)
+    local o = tower.raise(woodman, x, y, {
+        element = element,
+        damage = woodman.damage_word,
+        hit_mod = { flinch = true },
+        sounds = sounds,
+    })
+    if o then
+        o.run_while_dimmed = true
+    end
 end
 
 return tower

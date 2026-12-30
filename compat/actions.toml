@@ -255,6 +255,8 @@
 "junkman/press/action" = 0x6F
 "aquaman/shot/action" = 0x52
 "aquaman/water_gun/action" = 0x54
+"woodman/tower/action" = 0x6B
+"woodman/leaves/action" = 0x6C
 "roll/arrow/action" = 0x2D
 "gutsman/hammer/action" = 0x44
 "gutsman/punch/action" = 0x45
