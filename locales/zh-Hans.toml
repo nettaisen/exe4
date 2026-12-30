@@ -755,6 +755,8 @@ language = "zh-Hans"
 "windman/propeller_bombs" = "螺旋桨炸弹"
 "searchman/scope_shots" = "瞄准射击"
 "searchman/seek_bombs" = "搜索炸弹"
+"fireman/flamethrower" = "火焰喷射"
+"fireman/tower" = "火焰塔"
 
 [emotions]
 "full_synchro" = "完全同步"

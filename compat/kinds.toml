@@ -198,6 +198,8 @@
 "windman/propeller_bombs/bomb" = { pool = "attack", index = 0x65 }
 "searchman/scope_shots/mark" = { pool = "effect", index = 0x31 }
 "searchman/seek_bombs/bomb" = { pool = "attack", index = 0x52, scratch_position = true }
+"fireman/flamethrower/flame" = { pool = "attack", index = 0x09, scratch_position = true }
+"fireman/tower/tower" = { pool = "attack", index = 0x21, scratch_position = true }
 # AquaMan's chips (action 0x0C's variant 0x07, 0x080E3A74): each chip's controller (the content's own; the original's
 # one object, effect #0x16, 0x080E3958), AquaMan, the spout on his head (actor #0x5C, NumberMan's face's object, its
 # sprite row 1: his own kind of @exelib/numberman/face) and his water gun.

@@ -4,12 +4,14 @@
 -- sprite (08-05, 0x08017F98), his element (fire: his enemy record's), his move lag (4 for every navi a player operates,
 -- 0x0800C3ED), his banners (0x08008548), his palettes a version (0x0800B9B1) and his identity. He wears the flames on
 -- his head (his init, 0x0800DB9C: the form overlay, actor #0x57, at +0x60), which start over as a flinch, a drag or a
--- paralysis does (0x0800DCFC, 0x0800DD6A, 0x0800DDDA); an image of him doesn't.
+-- paralysis does (0x0800DCFC, 0x0800DD6A, 0x0800DDDA); an image of him doesn't. He charges his
+-- flamethrower (./flamethrower) or a fire tower (./tower).
 
 local buster = require("./megaman/weapons/buster")
-local charges = require("./placeholder_charges")
+local flamethrower = require("@self/flamethrower")
 local other_navi = require("./other_navi")
 local soul = require("./megaman/forms/soul")
+local tower = require("@self/tower")
 local fireman_sprite = asset.sprite("fireman")
 
 -- The flames on his head (10-08).
@@ -23,7 +25,11 @@ local navi: NaviDef = {
     move_lag = { 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4 },
     palette_step = 1,
     banners = { win = asset.banner("fireman_win"), lose = asset.banner("fireman_deleted") },
-    weapons = { buster = buster.weapon, charge_shot = charges.first, second_charge_shot = charges.second },
+    weapons = {
+        buster = buster.weapon,
+        charge_shot = flamethrower.weapon,
+        second_charge_shot = tower.weapon,
+    },
     fresh = { hp = 100, mega_level = 5, giga_level = 1 },
     held_flame = { -10, 30 },
     shield = { 16, 0 },
@@ -34,12 +40,13 @@ local navi: NaviDef = {
         other_navi.set_body_damage(navi)
         FLAMES.put_on(navi)
     end,
-    -- (0x080CC61A: the flames' animation loads again.)
+    -- (0x080CC61A: the flames' animation loads again.) His flamethrower's go out.
     interrupted = function(navi: Object)
         local flames = navi.related2
         if flames then
             flames.anim_loaded = 0xFF
         end
+        flamethrower.put_out(navi)
     end,
     identity = new.identity {
         class = IdentityClass.player,
