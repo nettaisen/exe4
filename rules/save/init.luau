@@ -22,6 +22,11 @@ local function round_setup(side: number)
     stats.max_hp = setup.hp
     stats.hp = setup.hp
     stats.sun = setup.sun
+    if stats.navi.forms == nil then
+        -- Another navi's level (NaviStats +0x25, 1 to 10), which his own moves and what he wears go by: his base HP in
+        -- hundreds (0x0800E818, at the navi's init).
+        stats.navi_variant = math.max(stats.max_base_hp // 100, 1)
+    end
 end
 
 -- `validate`'s part: what the save can hold.

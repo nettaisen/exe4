@@ -13,6 +13,7 @@
 local attachment = require("../../objects/attachment")
 local collision = require("../../rules/collision")
 local common = require("@exelib/magnet_bolt/magnet")
+local navi_number = require("../../lib/navi_number")
 local sparks = require("../../lib/sparks")
 local statuses = require("../../rules/status")
 local mag_bolt_sprite = asset.sprite("mag_bolt")
@@ -32,9 +33,6 @@ local FIELD = common.make {
 
 local MAGNET = attachment.look { sprite = mag_bolt_sprite, palette = 0 }
 local PULL_SOUND, HUM = asset.sound("magnet_pull"), asset.sound("spark_charge")
-
--- The navi's number: what it holds animates by it (NaviStats +0x23, MegaMan's 0).
-local NAVI_NUMBER = 0
 
 local ANIM = 13
 local RAISE_TICKS, PULL_TICKS, RECOVER_TICKS = 6, 30, 10
@@ -71,7 +69,7 @@ function magnet_bolt.action(spec: MagnetSpec): Action
             me.status.using_action = true
             me:set_animation(ANIM)
             me:open_counter_window()
-            attachment.attach(me, MAGNET, "related", 3 * NAVI_NUMBER)
+            attachment.attach(me, MAGNET, "related", 3 * navi_number(me))
             s.timer = RAISE_TICKS
             me.step_init = 4
             return

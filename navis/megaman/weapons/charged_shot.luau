@@ -9,6 +9,7 @@
 
 local attachment = require("../../../objects/attachment")
 local collision = require("../../../rules/collision")
+local navi_number = require("../../../lib/navi_number")
 local projectile = require("../../../lib/projectile")
 local shot = require("../../../objects/projectile")
 local sparks = require("../../../lib/sparks")
@@ -25,8 +26,6 @@ local SHOT = shot.variant {
     element = Element.null,
     spark = sparks.charged,
 }
--- The flash's animation: NaviStats +0x23, the navi's number (MegaMan's 0).
-local NAVI_NUMBER = 0
 -- Its sound: the buster's shot (0x6A).
 local SHOT_SOUND = asset.sound("buster_shot")
 
@@ -43,7 +42,7 @@ local function shoot(me: Object, s: State)
     if s.timer == 1 then
         battle.play_sound(SHOT_SOUND)
         me.attack_count = projectile.fire(me, { variant = SHOT, damage = damage_word.damage(me.attack_word), z = SHOT_Z })
-        attachment.attach(me, attachment.muzzle_flash, "related", NAVI_NUMBER)
+        attachment.attach(me, attachment.muzzle_flash, "related", navi_number(me))
     end
     s.timer += 1
     if s.timer > 4 then

@@ -13,6 +13,7 @@
 
 local attachment = require("../../../objects/attachment")
 local collision = require("../../../rules/collision")
+local navi_number = require("../../../lib/navi_number")
 local projectile = require("../../../lib/projectile")
 local shot = require("../../../objects/projectile")
 local sparks = require("../../../lib/sparks")
@@ -31,8 +32,6 @@ local SHOT = shot.variant {
     element = Element.null,
     spark = sparks.plain,
 }
--- The flash's animation: NaviStats +0x23, the navi's number (MegaMan's 0, the one navi EXE4's netbattles have).
-local NAVI_NUMBER = 0
 -- Its sounds: the shot (0x6A) and a blank's click (0x1C0).
 local SHOT_SOUND = asset.sound("buster_shot")
 local BLANK_SOUND = asset.sound("buster_blank")
@@ -54,7 +53,7 @@ local function shoot(me: Object, s: State, variant: ProjectileVariant)
             battle.play_sound(SHOT_SOUND)
             local damage = me.attack_word
             me.attack_count = projectile.fire(me, { variant = variant, damage = damage, z = SHOT_Z })
-            attachment.attach(me, attachment.muzzle_flash, "related", NAVI_NUMBER)
+            attachment.attach(me, attachment.muzzle_flash, "related", navi_number(me))
         else
             battle.play_sound(BLANK_SOUND)
         end

@@ -33,9 +33,6 @@ export type State = {
     timer: number,
 }
 
--- The shield's offset from its navi by the navi's number (NaviStats +0x23, 0x080ECDF0): MegaMan's 16 pixels ahead,
--- level. (EXE4's content has no other navi.)
-local SHIELD_X, SHIELD_Z = 16, 0
 -- (A guarded hit from a turned hitter, the guard byte's bit 1, takes the shield down.)
 
 -- The shield goes, and the guard with it.
@@ -49,7 +46,9 @@ function guard.action(spec: Spec): Action
 
     local function guarding(me: Object, s: State)
         if me.step_init == 0 then
-            shield.spawn(me, Vec3.px(SHIELD_X * me.facing, 0, SHIELD_Z), spec.shield)
+            -- (0x080ECDF0, by the navi's number.)
+            local held = (battle.navi(me.alliance).navi :: Exe4NaviFields).shield
+            shield.spawn(me, Vec3.px(held[1] * me.facing, 0, held[2]), spec.shield)
             me.status.guard = true
             me.status.using_action = true
             me.anim = 0

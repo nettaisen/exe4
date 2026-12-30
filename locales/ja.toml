@@ -352,6 +352,18 @@ language = "ja"
 
 [navis]
 "megaman" = { name = "ロックマン", run_message = "熱斗くん、にげてるばあいじゃ\nないよ!" }
+"roll" = { name = "ロール" }
+"gutsman" = { name = "ガッツマン" }
+"windman" = { name = "ウインドマン" }
+"searchman" = { name = "サーチマン" }
+"fireman" = { name = "ファイアマン" }
+"thunderman" = { name = "サンダーマン" }
+"protoman" = { name = "ブルース" }
+"numberman" = { name = "ナンバーマン" }
+"metalman" = { name = "メタルマン" }
+"junkman" = { name = "ジャンクマン" }
+"aquaman" = { name = "アクアマン" }
+"woodman" = { name = "ウッドマン" }
 
 # The souls' names (en.toml's `[forms]` says what they are).
 [forms]

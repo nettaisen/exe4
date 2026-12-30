@@ -9,6 +9,7 @@
 local attachment = require("../../../../objects/attachment")
 local collision = require("../../../../rules/collision")
 local flame_common = require("@exelib/element_rage/flame")
+local navi_number = require("../../../../lib/navi_number")
 local sparks = require("../../../../lib/sparks")
 local rage_claw_sprite = asset.sprite("rage_claw")
 local rage_flame_sprite = asset.sprite("rage_flame")
@@ -26,9 +27,6 @@ local FLAME = flame_common.make_kind {
     spark = sparks.of_element,
 }
 
--- The navi's number (NaviStats +0x23: MegaMan's 0) and its row of 0x080EC500: the flame's offset ahead and height.
-local NAVI_NUMBER = 0
-local OFFSET, HEIGHT = -4, 26
 -- Its flames' time (the parameters' second byte, 0x1E).
 local TICKS = 30
 
@@ -48,11 +46,13 @@ function flame.action(spec: { id: string, count: number }): Action
     local function fire(me: Object, s: State)
         if me.step_init == 0 then
             local damage = me.attack_word
-            FLAME.spawn(me, me.panel_x + me.facing, me.panel_y, me.attack_element, HEIGHT * 0x10000, {
+            -- Its offset ahead and height, by the navi's number.
+            local held = (battle.navi(me.alliance).navi :: Exe4NaviFields).held_flame
+            FLAME.spawn(me, me.panel_x + me.facing, me.panel_y, me.attack_element, held[2] * 0x10000, {
                 count = spec.count,
                 spread = false,
                 ticks = TICKS,
-                offset = OFFSET,
+                offset = held[1],
                 paralyzes = false,
                 attack_480 = false,
                 while_dimmed = false,
@@ -63,7 +63,7 @@ function flame.action(spec: { id: string, count: number }): Action
             }, damage)
             me.anim = ANIM
             me:open_counter_window()
-            attachment.attach(me, CLAW, "related", 3 * NAVI_NUMBER)
+            attachment.attach(me, CLAW, "related", 3 * navi_number(me))
             me.status.using_action = true
             s.timer = 0
             me.step_init = 4

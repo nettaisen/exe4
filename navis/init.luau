@@ -7,5 +7,17 @@ local merge = require("@exelib/merge")
 
 return merge {
     -- Navis.
+    require("@self/aquaman"),
+    require("@self/fireman"),
+    require("@self/gutsman"),
+    require("@self/junkman"),
     require("@self/megaman"),
+    require("@self/metalman"),
+    require("@self/numberman"),
+    require("@self/protoman"),
+    require("@self/roll"),
+    require("@self/searchman"),
+    require("@self/thunderman"),
+    require("@self/windman"),
+    require("@self/woodman"),
 }

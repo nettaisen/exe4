@@ -1,9 +1,21 @@
 # EXE4's numbers of what its NaviStats name (exe4-compat's NaviStats conversion reads them). Written by hand from the
 # EXE4 ROM: edit it when content is renamed or added.
 
-# Navis: the navi numbers NaviStats +0x23 names (MegaMan 0, the one navi EXE4's netbattles have).
+# Navis: the navi numbers NaviStats +0x23 names (MegaMan 0, the one navi the original's netbattles have).
 [navis]
 "megaman" = 0
+"roll" = 1
+"gutsman" = 2
+"windman" = 3
+"searchman" = 4
+"fireman" = 5
+"thunderman" = 6
+"protoman" = 7
+"numberman" = 8
+"metalman" = 9
+"junkman" = 10
+"aquaman" = 11
+"woodman" = 12
 
 # Weapons: the weapon routine numbers NaviStats +0x09 (the B button's), +0x0A (the charged weapon's) and +0x0C (B+Left's)
 # name (the routines at 0x0800CA7C: 0 the buster, 0x0800CC2E; 1 the charged shot, 0x0800CC54; 0x21 the taunt

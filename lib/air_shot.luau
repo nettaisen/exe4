@@ -8,6 +8,7 @@
 
 local attachment = require("../objects/attachment")
 local common = require("@exelib/air_shot")
+local navi_number = require("./navi_number")
 local projectile = require("./projectile")
 local air_shooter_sprite = asset.sprite("air_shooter")
 
@@ -16,15 +17,12 @@ local air_shot = {}
 -- The air shooter (attachment row 9, 0x080CD524: 0c-18 in palette 0).
 air_shot.shooter = attachment.look { sprite = air_shooter_sprite, palette = 0 }
 
--- The shooter's animation: NaviStats +0x23, the navi's number (MegaMan's 0).
-local NAVI_NUMBER = 0
-
 local LOOK: AirShotLook = {
     -- 0x080ECBC6.
     sound = asset.sound("spreader"),
     -- 0x080ECBB0: (navi << 8) | row, the attachment in +0x4C (0x080CD6E0).
     hold = function(me: Object, look: AttachmentLook, which: Slot)
-        attachment.attach(me, look, which, NAVI_NUMBER)
+        attachment.attach(me, look, which, navi_number(me))
     end,
     projectiles = projectile,
     anim = 12,

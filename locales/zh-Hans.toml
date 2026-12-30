@@ -356,6 +356,18 @@ language = "zh-Hans"
 
 [navis]
 "megaman" = { name = "洛克人", run_message = "热斗，现在可不是\n逃跑的时候！" }
+"roll" = { name = "萝露" }
+"gutsman" = { name = "气力人" }
+"windman" = { name = "风人" }
+"searchman" = { name = "侦察人" }
+"fireman" = { name = "火焰人" }
+"thunderman" = { name = "闪电人" }
+"protoman" = { name = "布鲁斯" }
+"numberman" = { name = "数字人" }
+"metalman" = { name = "金属人" }
+"junkman" = { name = "废铁人" }
+"aquaman" = { name = "水人" }
+"woodman" = { name = "木头人" }
 
 [forms]
 "aqua_soul" = { name = "水之魂" }

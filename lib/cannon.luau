@@ -8,6 +8,7 @@
 
 local attachment = require("../objects/attachment")
 local common = require("@exelib/cannon")
+local navi_number = require("./navi_number")
 local projectile = require("./projectile")
 
 local cannon = {}
@@ -15,8 +16,6 @@ local cannon = {}
 -- One state for every cannon.
 cannon.STATE = common.STATE
 
--- The navi's number: what it holds animates by it (NaviStats +0x23, MegaMan's 0).
-local NAVI_NUMBER = 0
 -- The afterimages' color shader and lifetime.
 local AFTERIMAGE_SHADER, AFTERIMAGE_TICKS = 0x8318, 0x1E
 
@@ -39,7 +38,7 @@ local function afterimages(me: Object, spec: CannonSpec, flip: number)
     })
     battle.afterimage(me, me.pos, {
         sprite = spec.arm.sprite,
-        anim = NAVI_NUMBER,
+        anim = navi_number(me),
         facing = flip,
         lifetime = AFTERIMAGE_TICKS,
         color_shader = AFTERIMAGE_SHADER,
@@ -60,7 +59,7 @@ local LOOK: CannonLook = {
     sound = asset.sound("cannon"),
     -- 0x080EB89E: EXE4's own attachment in the slot the action names, its animation the navi's number.
     hold = function(me: Object, look: AttachmentLook, which: Slot)
-        attachment.attach(me, look, which, NAVI_NUMBER)
+        attachment.attach(me, look, which, navi_number(me))
     end,
     projectiles = projectile,
     -- The navi raises the cannon in its animation 9 and lowers it in 8 (0x080EB87C, 0x080EB9D0).

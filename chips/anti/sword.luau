@@ -7,13 +7,11 @@
 
 local attachment = require("../../objects/attachment")
 local common = require("@exelib/anti_sword/counter")
+local navi_number = require("../../lib/navi_number")
 local sonic_boom = require("../../objects/sonic_boom")
 local swords = require("../../lib/swords")
 
 local sword = {}
-
--- The navi's number: what it holds animates by it (NaviStats +0x23, MegaMan's 0).
-local NAVI_NUMBER = 0
 
 sword.action = common.action_with {
     id = "anti_sword/counter",
@@ -22,7 +20,7 @@ sword.action = common.action_with {
     start_sound = asset.sound("soul_change"),
     swing_sound = swords.swing,
     hold = function(me: Object, blade: AttachmentLook)
-        attachment.attach(me, blade, "related", NAVI_NUMBER)
+        attachment.attach(me, blade, "related", navi_number(me))
     end,
     boom_hit_mod = { flinch = true },
     plain = true,

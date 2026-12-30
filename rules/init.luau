@@ -209,6 +209,22 @@ local rules: Rules = {
             wears = schema.sprite,
             custom = soul_custom.SOUL_CUSTOM,
         },
+        -- What the original has by the navi's number (NaviStats +0x23), each navi's own (types.d.luau's
+        -- `Exe4NaviFields`): offsets in pixels, ahead and up; and the charged move X and Y switch to (./charge_switch).
+        navi = {
+            held_flame = schema.array(schema.i8, 2),
+            shield = schema.array(schema.i8, 2),
+            barrier = schema.array(schema.i8, 2),
+            aura = schema.array(schema.i8, 2),
+            second_charge = schema.weapon,
+        },
+    },
+    -- The junk that comes down beside JunkMan (navis/junkman/junk): the ticks until the next (+0x64), the rows of his
+    -- column that hold some (+0x6C to +0x6E, by row) and the rows of the last three, the latest first (+0x6F to +0x71).
+    navi_state = {
+        junk_wait = schema.u32,
+        junk_rows = schema.array(schema.bool, 3),
+        junk_last = schema.array(schema.u8, 3),
     },
     -- Its own actions, which reach its state: the souls' changes and the revert (./souls).
     actions = souls.actions,

@@ -43,6 +43,11 @@ local navi: NaviDef = {
         portrait = megaman_portrait_sprite,
     },
     weapons = { buster = buster.weapon, charge_shot = charged_shot.weapon },
+    -- His rows of the tables by the navi's number (types.d.luau's `Exe4NaviFields`).
+    held_flame = { -4, 26 },
+    shield = { 16, 0 },
+    barrier = { 0, 0 },
+    aura = { 0, 0 },
     fresh = { hp = 100, mega_level = 5, giga_level = 1 },
     -- His forms (he is MegaMan: the rules ask whether a navi has them where the original asks whether it is
     -- MegaMan), and so his faces are his forms' (forms/base's `mugshot`): the souls Double Soul gives, in their

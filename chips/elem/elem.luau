@@ -2,16 +2,17 @@
 -- EXE4's Elem chips' action (0x60, 0x080EE2AE: EXE4's own), its variants 0 to 4 (ElemFlar, ElemIce, ElemLeaf, ElemSand,
 -- ElemDark), each chip's own (`elem.action`) with its variant's rows. The navi raises its claw (attachment row 0x2C,
 -- 0c-45, its animation three times the navi's number, in the related slot) and sends a flame (attack object 9:
--- @exelib/elemrage/flame, EXE5's ElemRage flame) along its row from the panel ahead, 4 pixels back and 26 up
--- (0x080EE3D0 by the navi's number: MegaMan's). On the chip's panel (lava, ice, grass, sand, poison: 0x080EE3EF) its
--- flames run five panels and paralyze (each variant's flag 4, 0x080EE3F4; ElemDark's also leave poison, the high
+-- @exelib/elemrage/flame, EXE5's ElemRage flame) along its row from the panel ahead, MegaMan's 4 pixels back and 26 up
+-- (0x080EE3D0 by the navi's number: his `held_flame`). On the chip's panel (lava, ice, grass, sand, poison: 0x080EE3EF)
+-- its flames run five panels and paralyze (each variant's flag 4, 0x080EE3F4; ElemDark's also leave poison, the high
 -- nibble's 4), and its own panel turns back to normal (the panel changer's row 11). The flames are the chip's palette
--- (0x080EE3EA). Its roar sounds every 16 ticks; 6 ticks in its claw's animation steps on; 30 ticks in, then 6 more
--- with the claw stepped again, and it is back to idle.
+-- (0x080EE3EA). Its roar sounds every 16 ticks; 6 ticks in its claw's animation steps on; 30 ticks in, then 6 more with
+-- the claw stepped again, and it is back to idle.
 
 local attachment = require("../../objects/attachment")
 local collision = require("../../rules/collision")
 local flame_common = require("@exelib/element_rage/flame")
+local navi_number = require("../../lib/navi_number")
 local panel_changer = require("../../objects/panel_changer")
 local sparks = require("../../lib/sparks")
 local rage_claw_sprite = asset.sprite("rage_claw")
@@ -31,10 +32,6 @@ local FLAME = flame_common.make_kind {
     hits = collision.hits_navis,
     spark = sparks.of_element,
 }
-
--- The navi's number (NaviStats +0x23: MegaMan's 0) and its row of 0x080EE3D0: the flame's offset ahead and height.
-local NAVI_NUMBER = 0
-local OFFSET, HEIGHT = -4, 26
 
 local CLAW = attachment.look { sprite = rage_claw_sprite, palette = 0 }
 local ROAR, RAGE_ROAR = asset.sound("roar"), asset.sound("rage_roar")
@@ -91,11 +88,13 @@ function elem.action(spec: ElemSpec): Action
             end
             s.raged = raged
             local damage = damage_word.plus(me.attack_word, me.extra)
-            FLAME.spawn(me, me.panel_x + me.facing, me.panel_y, me.attack_element, HEIGHT * 0x10000, {
+            -- Its offset ahead and height, by the navi's number.
+            local held = (battle.navi(me.alliance).navi :: Exe4NaviFields).held_flame
+            FLAME.spawn(me, me.panel_x + me.facing, me.panel_y, me.attack_element, held[2] * 0x10000, {
                 count = bit32.band(count, 0x7F),
                 spread = bit32.btest(count, 0x80),
                 ticks = spec.ticks,
-                offset = OFFSET,
+                offset = held[1],
                 paralyzes = raged,
                 attack_480 = spec.attack_480 == true,
                 while_dimmed = false,
@@ -106,7 +105,7 @@ function elem.action(spec: ElemSpec): Action
             }, damage)
             me.anim = ANIM
             me:open_counter_window()
-            attachment.attach(me, CLAW, "related", 3 * NAVI_NUMBER)
+            attachment.attach(me, CLAW, "related", 3 * navi_number(me))
             me.status.using_action = true
             s.timer = 0
             me.step_init = 4

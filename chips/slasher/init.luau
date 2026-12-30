@@ -15,6 +15,7 @@
 
 local attachment = require("../objects/attachment")
 local collision = require("../rules/collision")
+local navi_number = require("../lib/navi_number")
 local regions = require("@exelib/regions")
 local swords = require("../lib/swords")
 local sword_slash_sprite = asset.sprite("sword_slash")
@@ -34,9 +35,6 @@ local SEARCH: PanelCondition = { enemy_navi = true, own_area = true }
 local ROW = 2
 local Z = 0x10_0000
 local SLASH_TICKS, SLASH_AT, RECOVER_TICKS = 0x15, 0x0C, 5
--- The navi's number: the blade animates by it (NaviStats +0x23, MegaMan's 0).
-local NAVI_NUMBER = 0
-
 -- 0x0800D432: the column, or 0: from the side's back column (0x0800D484: 1 or 6) toward its facing.
 local function find(me: Object): number
     local x = 1 + 5 * me.alliance
@@ -82,7 +80,7 @@ local function update(me: Object, s: State)
             me.anim = 5
             me:open_counter_window()
             battle.play_sound(swords.swing)
-            attachment.attach(me, swords.blade, "related", NAVI_NUMBER)
+            attachment.attach(me, swords.blade, "related", navi_number(me))
             me.status.using_action = true
             s.timer = SLASH_TICKS
             -- (Chip 0x38, Slasher, whose action this is alone.)

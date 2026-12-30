@@ -14,14 +14,13 @@ local attachment = require("../objects/attachment")
 local common_actor = require("@exelib/bug_charge/actor")
 local common_controller = require("@exelib/bug_charge/controller")
 local flying_shot = require("../objects/flying_shot")
+local navi_number = require("../lib/navi_number")
 local overlays = require("@exelib/overlays")
 local sparks = require("../lib/sparks")
 
 local CHARGER_SPRITE = asset.sprite("bug_charger")
 -- Attachment row 0x2E (0x080CD524): 0c-43 in palette 0, no lift.
 local CHARGER = attachment.look { sprite = CHARGER_SPRITE, palette = 0 }
--- The charger's animation as it is raised (0x080CC80C: 1 and twice its navi's number, MegaMan's 0).
-local CHARGER_ANIM = 1
 -- The flying shot's row 14 (0x080CE690): an attack at navis, hit modifier 3, the heavy spark, the charger's sprite
 -- (animation 0, drawn with its sprite), eight panel centers at 10 pixels a tick.
 local SHOT = flying_shot.variant {
@@ -52,7 +51,8 @@ local ACTOR = common_actor.make {
     stand_anim = 10,
     raise_anim = 13,
     raise = function(me: Object)
-        attachment.attach(me, CHARGER, "held", CHARGER_ANIM, true)
+        -- (0x080CC80C: animation 1 and twice its navi's number.)
+        attachment.attach(me, CHARGER, "held", 1 + 2 * navi_number(me), true)
     end,
     raise_sound = asset.sound("tops"),
     shot_sound = asset.sound("wood_strike"),

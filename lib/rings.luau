@@ -7,6 +7,7 @@
 -- forced).
 
 local attachment = require("../objects/attachment")
+local navi_number = require("./navi_number")
 local ring = require("../objects/ring")
 
 local rings = {}
@@ -14,9 +15,6 @@ local rings = {}
 local TICKS, THROW_AT = 0x0A, 5
 local HEIGHT = 0x1A_0000
 local IDLE_ANIM = 0
--- The navi's number: what it holds animates by it (NaviStats +0x23, MegaMan's 0).
-local NAVI_NUMBER = 0
-
 local THROW, RECOVER = 0x0, 0x4
 
 type State = {
@@ -36,7 +34,7 @@ function rings.action(spec: Spec): Action
             me:open_counter_window()
             local held = spec.held
             if held then
-                attachment.attach(me, held, "related", NAVI_NUMBER)
+                attachment.attach(me, held, "related", navi_number(me))
             end
             s.timer = TICKS
             me.step_init = 4

@@ -3,7 +3,7 @@
 -- (effect object #0x0D, 0x080E2EC0: lib/navi_chips' long course, 0x080E2F08).
 --
 -- NumberMan is EXE5's (@exelib/numberman/navi: the same code), with EXE4's look (his sprite, 08-08, in his chip's
--- palette; his sounds), his face, EXE5's too (@exelib/numberman/face: actor #0x5C, 0x080CCC9C), and EXE4's die
+-- palette; his sounds), his face, EXE5's too (./face: actor #0x5C, 0x080CCC9C), and EXE4's die
 -- (objects/dice: attack #5, 0x080CD9E8), with EXE4's differences:
 --
 -- - the face, with the fight on, follows him from its first update (0x080CCD0A);
@@ -11,22 +11,16 @@
 --   his init overwrites.
 
 local dice = require("../../objects/dice")
+local face = require("./face")
 local navi_chips = require("../../lib/navi_chips")
-local numberman_face_sprite = asset.sprite("numberman_face")
 local numberman_sprite = asset.sprite("numberman")
-
-local FACE = require("@exelib/numberman/face").make {
-    id = "numberman/face",
-    sprite = numberman_face_sprite,
-    follows_in_fight = true,
-}
 
 local NUMBERMAN = require("@exelib/numberman/navi").make {
     id = "numberman/navi",
     sprite = numberman_sprite,
     appear = asset.sound("appear"),
     throw = asset.sound("mini_bomb_throw"),
-    face = FACE,
+    face = face,
     dice = dice.made,
     die = dice.own,
 }

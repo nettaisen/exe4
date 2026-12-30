@@ -207,6 +207,8 @@
 "windman_ds/controller" = { pool = "effect", index = 0x46, scratch_position = true }
 "windman/navi" = { pool = "actor", index = 0x34 }
 "windman/swirl" = { pool = "actor", index = 0x5C }
+# The navi's second swirl (sprite row 3).
+"windman/swirl_back" = { pool = "actor", index = 0x5C }
 "windman/tornado" = { pool = "attack", index = 0x6B }
 "windman/sand" = { pool = "attack", index = 0x6C }
 # VideoMan's chips (action 0x0C's variant 0x34, 0x080E8C56): each chip's controller (the content's own; the original's
@@ -532,3 +534,10 @@
 "prix_power/laserman" = { pool = "actor", index = 0x54 }
 "prix_power/kendoman" = { pool = "actor", index = 0x55 }
 "prix_power/rush_hit" = { pool = "attack", index = 0x7C, scratch_position = true }
+# ThunderMan's clouds (his init, 0x0800DBAC): their controller (0x080C3AF0), the cloud (0x080DAA90) and its bolt
+# (0x080DB284), which start at their spawners' registers.
+"thunderman/clouds" = { pool = "actor", index = 0x33, scratch_position = true, scratch_panel = true }
+"thunderman/cloud" = { pool = "attack", index = 0x6A }
+"thunderman/bolt" = { pool = "attack", index = 0x6F, scratch_position = true }
+# JunkMan's junk (0x080DFD54).
+"junkman/junk" = { pool = "attack", index = 0x96, scratch_position = true }

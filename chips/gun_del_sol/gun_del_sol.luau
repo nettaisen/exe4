@@ -15,6 +15,7 @@
 local attachment = require("../../objects/attachment")
 local collision = require("../../rules/collision")
 local common = require("@exelib/gun_del_sol/beam")
+local navi_number = require("../../lib/navi_number")
 local gun_del_sol_sprite = asset.sprite("gun_del_sol")
 
 local gun_del_sol = {}
@@ -40,9 +41,6 @@ type State = {
     timer: number,
     beam: Object?,
 }
-
--- The navi's number: what it holds animates by it (NaviStats +0x23, MegaMan's 0).
-local NAVI_NUMBER = 0
 
 local ANIM = 13
 local SOUND = asset.sound("gun_del_sol_1")
@@ -85,7 +83,7 @@ function gun_del_sol.action(spec: Spec): Action
             me.status.using_action = true
             me.anim, me.anim_loaded = ANIM, 0xFF
             me:open_counter_window()
-            attachment.attach(me, spec.gun, "related", 3 * NAVI_NUMBER)
+            attachment.attach(me, spec.gun, "related", 3 * navi_number(me))
             battle.play_sound(SOUND)
             s.timer = WIND_UP_TICKS
             me.step_init = 4

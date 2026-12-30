@@ -214,8 +214,11 @@ local status = {
     rules = {
         hp_drain = { periods = "stat", stops_while_paused = false },
         custom_drain = { periods = "stat", status = { selecting = true } },
-        -- No per-form tick (the player's update, 0x080EAECC, runs none: a soul's is its own, to read with the souls).
+        -- No per-form tick of the framework's: the player's update (0x080EAECC) runs a table's entry by navi
+        -- (0x0800DFCC: JunkMan's, and ProtoMan's guard while it is up, the others' empty), before the statuses and
+        -- the action.
         form_tick = false,
+        own_tick_before_status = true,
         -- A soul's weapon load (0x0800BD48) sets AIData +0x0C to +0x0F alone: its B+Left special (+0x00) stays as the
         -- status reset loaded it, the navi's (0x0800D8C2), or the soul's own routine's (ProtoSoul's).
         form_keeps_back_special = true,

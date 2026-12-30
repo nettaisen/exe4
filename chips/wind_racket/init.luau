@@ -10,6 +10,7 @@
 
 local attachment = require("../objects/attachment")
 local collision = require("../rules/collision")
+local navi_number = require("../lib/navi_number")
 local regions = require("@exelib/regions")
 local swirl_sprite = asset.sprite("swirl")
 local wind_rack_sprite = asset.sprite("wind_rack")
@@ -22,9 +23,6 @@ local SWIRL = new.effect { sprite = swirl_sprite, anim = 0, palette = 0, steps =
 local HEIGHT = 0x10_0000
 local SWING_TICKS, HIT_AT, RECOVER_TICKS = 0x15, 0x0C, 5
 local HIT_MOD, HIT_TICKS = { flinch = true, back_far = true }, 0x0A
--- The navi's number: the rack animates by it (NaviStats +0x23, MegaMan's 0).
-local NAVI_NUMBER = 0
-
 local SWING, RECOVER = 0x0, 0x4
 
 type State = {
@@ -38,7 +36,7 @@ local function swing(me: Object, s: State)
         me.anim = ANIM
         me:open_counter_window()
         battle.play_sound(SOUND)
-        attachment.attach(me, RACK, "related", NAVI_NUMBER)
+        attachment.attach(me, RACK, "related", navi_number(me))
         me.status.using_action = true
         local cx, cy = field.center(me.panel_x, me.panel_y)
         battle.effect(Vec3.new(cx, cy, HEIGHT), SWIRL, me.alliance)

@@ -17,12 +17,13 @@ local looks = require("@exelib/looks")
 
 local image = {}
 
--- The navi's number: its palette and what it holds go by it (NaviStats +0x23, MegaMan's 0).
--- (0x0800B9B1's entry for the navi, times 1.)
-local PALETTE = 1
--- The charger's animation as it is raised and once it has fired (0x080E119E, 0x080E1222: 1 and 2 past twice the
--- sprite's category the image was given, a navi's 0).
-local RAISED_ANIM, FIRED_ANIM = 1, 2
+-- The charger's animation as it is raised and once it has fired (0x080E119E, 0x080E1222): 1 and 2 past twice the
+-- category of the sprite the image was given, MegaMan's 0 and the other navis' 8 (where BugCharg's reads the navi's
+-- number: whoever the other navi is, the image raises NumberMan's).
+local RAISED_ANIM, FIRED_ANIM, OTHER_NAVI = 1, 2, 16
+local function charger_anim(me: Object, anim: number): number
+    return if battle.navi(me.alliance).navi.forms ~= nil then anim else anim + OTHER_NAVI
+end
 
 -- Attachment row 0x2E (0x080CD524): 0c-43 in palette 0, no lift.
 local CHARGER = attachment.look { sprite = bug_charger_sprite, palette = 0 }
@@ -98,7 +99,7 @@ local function attack(me: Object)
     end
     if init ~= 1 then
         me.anim = ATTACK_ANIM
-        attachment.attach(me, CHARGER, "related", RAISED_ANIM, true)
+        attachment.attach(me, CHARGER, "related", charger_anim(me, RAISED_ANIM), true)
         me.timer2 = WAVES
         battle.play_sound(RAISE)
         me.timer = BETWEEN
@@ -114,7 +115,7 @@ local function attack(me: Object)
     if me.timer2 == WAVES then
         local charger = me.related1
         if charger then
-            charger.anim = FIRED_ANIM
+            charger.anim = charger_anim(me, FIRED_ANIM)
         end
     end
     local left = me.timer2 - 1
@@ -178,7 +179,8 @@ local function init(me: Object)
     me.visible = true
     me.anim, me.anim_loaded = 0, 0
     sprite:set_animation(0)
-    sprite.palette = PALETTE
+    -- (0x0800B990: his number's entry of 0x0800B9B1, how many palettes each of his versions has, times 1.)
+    sprite.palette = battle.navi(me.alliance).navi.palette_step or 1
     sprite:face(me)
     me:set_coordinates_from_panel()
     me.timer = FADE

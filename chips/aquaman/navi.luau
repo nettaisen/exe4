@@ -1,10 +1,11 @@
 --!strict
 -- AquaMan, the navi of EXE4's AquaMan chips (EXE4's actor object #0x1A, 0x080BAF88: EXE4's own, on EXE6's navi
 -- template), and each chip's controller, which brings him (effect object #0x16, 0x080E3958: lib/navi_chips' long
--- course). He appears with the spout on his head (EXE4's actor #0x5C, @exelib/numberman/face's object, its sprite
--- row 1) and, off a panel that isn't solid, goes at once; stands 20 ticks; then, 10 ticks into his pose, sets his
--- water gun (./water_gun) on the panel ahead and waits for it to go, then 21 ticks more; then he goes.
+-- course). He appears with the spout on his head (./spout) and, off a panel that isn't solid, goes at once; stands 20
+-- ticks; then, 10 ticks into his pose, sets his water gun (./water_gun) on the panel ahead and waits for it to go, then
+-- 21 ticks more; then he goes.
 
+local head_spout = require("./spout")
 local navi_chips = require("../../lib/navi_chips")
 local water_gun = require("./water_gun")
 
@@ -22,17 +23,8 @@ type State = {
 }
 
 local SPRITE = asset.sprite("aquaman")
-local aquaman_spout_sprite = asset.sprite("aquaman_spout")
 local navi_left = require("@exelib/navi_chips/left")
 local SOUND_APPEAR = asset.sound("appear")
-
--- The spout on his head (actor #0x5C's sprite row 1, 10-0C; its Param2 1: with the fight on, it follows him from its
--- first update).
-local SPOUT = require("@exelib/numberman/face").make {
-    id = "aquaman/spout",
-    sprite = aquaman_spout_sprite,
-    follows_in_fight = true,
-}
 
 local APPEAR, STAND, ATTACK, LEAVE = 0x0, 0x4, 0x8, 0xC
 
@@ -130,7 +122,7 @@ local function init(me: Object)
     me:set_coordinates_from_panel()
     local p = me.pos
     me.pos = Vec3.new(p.x, p.y, 0)
-    s.spout = SPOUT.spawn(me)
+    s.spout = head_spout.spawn(me)
     me:enter_update()
 end
 

@@ -352,6 +352,18 @@ language = "en"
 
 [navis]
 "megaman" = { name = "MegaMan", long_name = "MegaMan", run_message = "Lan! This is no time\nfor us to run away!" }
+"roll" = { name = "Roll", long_name = "Roll" }
+"gutsman" = { name = "GutsMan", long_name = "GutsMan" }
+"windman" = { name = "WindMan", long_name = "WindMan" }
+"searchman" = { name = "SearchMan", long_name = "SearchMan" }
+"fireman" = { name = "FireMan", long_name = "FireMan" }
+"thunderman" = { name = "ThunderMan", long_name = "ThunderMan" }
+"protoman" = { name = "ProtoMan", long_name = "ProtoMan" }
+"numberman" = { name = "NumberMan", long_name = "NumberMan" }
+"metalman" = { name = "MetalMan", long_name = "MetalMan" }
+"junkman" = { name = "JunkMan", long_name = "JunkMan" }
+"aquaman" = { name = "AquaMan", long_name = "AquaMan" }
+"woodman" = { name = "WoodMan", long_name = "WoodMan" }
 
 # The souls' names (navis/megaman/forms/<soul>): their chips' (0x161 on, the chip Double Soul puts first in the
 # hand), as the ROMs name them.

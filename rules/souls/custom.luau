@@ -100,9 +100,12 @@ custom_souls.button = {
     slot = 11,
     view = ButtonView.form_offer,
     -- 0x0801E0B4, as the screen opens: with Double Soul (event flag 0x14), unless the side's navi is worried or worn
-    -- out (the screen's +0x10, 0x0800F49C's 1 and 5). Without it the button's place shows the window (its look 2),
-    -- and OK's DOWN goes nowhere (0x0802069E).
+    -- out (the screen's +0x10, 0x0800F49C's 1 and 5); MegaMan's alone (docs/design/exe4-navis.md §9). Without it the
+    -- button's place shows the window (its look 2), and OK's DOWN goes nowhere (0x0802069E).
     shown = function(side: number): boolean
+        if battle.navi(side).navi.forms == nil then
+            return false
+        end
         local emotion = custom.player(side).emotion
         return (rules.setup() :: Setup).double_soul and emotion ~= Emotion.worried and emotion ~= Emotion.evil
     end,

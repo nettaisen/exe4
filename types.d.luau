@@ -106,6 +106,28 @@ export type SoulCustom = {
     built: ((side: number) -> ())?,
 }
 
+-- EXE4's fields of the engine's navis (the rules' `extends.navi`, rules/init): what the original has in tables by the
+-- navi's number (NaviStats +0x23). The offsets are in pixels, ahead of the navi and up.
+export type Exe4NaviFields = {
+    -- Where the flame he sends along his row leaves his hand (0x080EE3D0, the Elem chips', and 0x080EC500, FireSoul's
+    -- charged shot's: the same), and where he holds a shield (0x080ECDF0).
+    held_flame: { number },
+    shield: { number },
+    -- Where a barrier's visual sits on him (0x080E2572), and an aura's (0x080E2558).
+    barrier: { number },
+    aura: { number },
+    -- The charged move X and Y switch to, his other being his `weapons.charge_shot` (rules/charge_switch). MegaMan has
+    -- none.
+    second_charge: Weapon?,
+}
+
+-- A navi's state (the rules' `navi_state`, rules/init): JunkMan's junk (navis/junkman/junk).
+export type NaviState = {
+    junk_wait: number,
+    junk_rows: { boolean },
+    junk_last: { number },
+}
+
 -- The names the game defines, as value tables (docs/design/scripting.md §2.1): what its rules, builds and root
 -- say it has, which the engine holds a module's reads to (written by verify tools/api-names/api-game-names/declare.py).
 declare PanelType: {

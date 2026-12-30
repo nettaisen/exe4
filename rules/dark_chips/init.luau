@@ -98,8 +98,9 @@ function dark_chips.deal(side: number)
     if not battle.link() or custom.player(side).emotion ~= Emotion.evil then
         return
     end
+    -- (Another navi than MegaMan is offered none: docs/design/exe4-navis.md §9.)
     local navi = battle.player(side)
-    if navi == nil then
+    if navi == nil or battle.navi(side).navi.forms == nil then
         return
     end
     -- 0x0801DF4C: the list by the navi's HP against half its maximum.

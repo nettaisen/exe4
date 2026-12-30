@@ -46,10 +46,19 @@ function patch_cards.run(side: number, stats: Navi, work: PatchCardWork, counts:
     end
 end
 
--- `validate`'s part: one card a slot, the slots the save has.
+-- `validate`'s part: MegaMan's alone; one card a slot, the slots the save has.
 function patch_cards.validate(side: number, problem: (p: SetupProblem) -> ())
+    local placed = rules.setup_of(side).patch_cards :: { { card: PatchCard, slot: number } }
+    if #placed > 0 and battle.navi(side).navi.forms == nil then
+        problem({
+            kind = SetupProblemKind.not_taken,
+            field = "patch_cards",
+            text = "patch cards, but the navi takes none (only MegaMan's stats are reloaded with them)",
+        })
+        return
+    end
     local seen: { [number]: boolean } = {}
-    for i, c in rules.setup_of(side).patch_cards :: { { card: PatchCard, slot: number } } do
+    for i, c in placed do
         if c.slot >= patch_cards.SLOTS then
             problem({
                 kind = SetupProblemKind.range,

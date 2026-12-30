@@ -138,7 +138,8 @@ end
 function light_dark.navi_palette(side: number, _navi: Object): number?
     local stats = battle.navi(side)
     if stats.navi ~= megaman then
-        return nil
+        -- (Another navi's: 0x0800B95E, his number's palettes, 0x0800B9B1, times 0 in a netbattle, whatever his mood.)
+        return 0
     end
     if stats.form == megaman.forms.souls.dark_soul then
         -- (Soul 15's: 1, and the color's.)

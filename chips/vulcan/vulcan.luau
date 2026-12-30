@@ -9,17 +9,15 @@
 local attachment = require("../../objects/attachment")
 local bullet = require("../../objects/bullet")
 local common = require("@exelib/vulcan/action")
+local navi_number = require("../../lib/navi_number")
 
 local vulcan = {}
-
--- The navi's number: what it holds animates by it (NaviStats +0x23, MegaMan's 0).
-local NAVI_NUMBER = 0
 
 local LOOK: VulcanLook = {
     sound = asset.sound("vulcan"),
     -- 0x080EC874: EXE4's own attachment in the related slot, its animation three times the navi's number.
     hold = function(me: Object, look: AttachmentLook, which: Slot)
-        attachment.attach(me, look, which, 3 * NAVI_NUMBER)
+        attachment.attach(me, look, which, 3 * navi_number(me))
     end,
     slot = "related",
     bullet_kind = bullet.kind,
