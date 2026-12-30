@@ -757,6 +757,8 @@ language = "ja"
 "roll/barrier" = "バリア"
 "gutsman/hammer" = "ガッツハンマー"
 "gutsman/punch" = "ガッツパンチ"
+"windman/tornados" = "トルネード"
+"windman/propeller_bombs" = "プロペラボム"
 
 # The words of the battle's lettered pictures, by picture (en.toml says what this is): the Japanese ROMs' words. Those
 # the four ROMs of the game show alike are the English words in both languages (BATTLE START!, PAUSE, CUSTOM); the

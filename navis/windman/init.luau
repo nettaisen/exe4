@@ -3,12 +3,15 @@
 -- whose player's buttons run him in EXE4's own code (docs/design/exe4-navis.md). From EXE4's tables by navi: his battle
 -- sprite (08-03, 0x08017F98), his element (none: his enemy record's), his move lag (4 for every navi a player operates,
 -- 0x0800C3ED), his banners (0x08008548), his palettes a version (0x0800B9B1) and his identity. He wears two swirls (his
--- init, 0x0800DB72: actor #0x5C twice, at +0x64 and +0x68), and so does an image of him.
+-- init, 0x0800DB72: actor #0x5C twice, at +0x64 and +0x68), and so does an image of him. He charges tornados (./tornados)
+-- or propeller bombs (./propeller_bombs), and B+Left turns his wind on and off (./gale).
 
 local buster = require("./megaman/weapons/buster")
-local charges = require("./placeholder_charges")
+local gale = require("@self/gale")
 local other_navi = require("./other_navi")
+local propeller_bombs = require("@self/propeller_bombs")
 local swirl = require("../chips/windman/swirl")
+local tornados = require("@self/tornados")
 local windman_sprite = asset.sprite("windman")
 
 local navi: NaviDef = {
@@ -19,7 +22,12 @@ local navi: NaviDef = {
     move_lag = { 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4 },
     palette_step = 2,
     banners = { win = asset.banner("windman_win"), lose = asset.banner("windman_deleted") },
-    weapons = { buster = buster.weapon, charge_shot = charges.first, second_charge_shot = charges.second },
+    weapons = {
+        buster = buster.weapon,
+        charge_shot = tornados.weapon,
+        second_charge_shot = propeller_bombs.weapon,
+        back_special = gale.weapon,
+    },
     fresh = { hp = 100, mega_level = 5, giga_level = 1 },
     held_flame = { -10, 34 },
     shield = { 14, 16 },

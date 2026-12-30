@@ -194,6 +194,8 @@
 "gutsman/hammer/rock" = { pool = "attack", index = 0x1D }
 "gutsman/hammer/rock_chip" = { pool = "effect", index = 0x09 }
 "gutsman/punch/fist" = { pool = "attack", index = 0x1E }
+"windman/tornados/tornado" = { pool = "attack", index = 0x67 }
+"windman/propeller_bombs/bomb" = { pool = "attack", index = 0x65 }
 # AquaMan's chips (action 0x0C's variant 0x07, 0x080E3A74): each chip's controller (the content's own; the original's
 # one object, effect #0x16, 0x080E3958), AquaMan, the spout on his head (actor #0x5C, NumberMan's face's object, its
 # sprite row 1: his own kind of @exelib/numberman/face) and his water gun.

@@ -741,6 +741,8 @@ language = "zh-Hans"
 "roll/barrier" = "防护罩"
 "gutsman/hammer" = "气力锤"
 "gutsman/punch" = "气力拳"
+"windman/tornados" = "龙卷风"
+"windman/propeller_bombs" = "螺旋桨炸弹"
 
 [emotions]
 "full_synchro" = "完全同步"

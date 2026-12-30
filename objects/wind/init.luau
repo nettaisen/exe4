@@ -30,6 +30,8 @@ export type State = {
     unseen: boolean,
     -- A stage's (its third parameter): it waits while its side has a registered wind.
     waits: boolean,
+    -- The ticks it has left (0: no end of its own).
+    left: number,
 }
 
 local function state(me: Object): State
@@ -103,6 +105,15 @@ end
 
 -- 0x080E6858: by its phase.
 local function tick(me: Object)
+    local s = state(me)
+    if s.left > 0 then
+        s.left -= 1
+        local navi = me.related1
+        if s.left == 0 or navi == nil or navi.hp == 0 then
+            me:enter_destroy()
+            return
+        end
+    end
     local p = me.phase
     if p == 0 then
         blow(me)
@@ -116,7 +127,7 @@ end
 wind.kind = new.kind {
     id = "wind",
     pool = Pool.effect,
-    state = { gusts = schema.array(schema.u8, 2), row = schema.u8, pulls = schema.bool, unseen = schema.bool, waits = schema.bool },
+    state = { gusts = schema.array(schema.u8, 2), row = schema.u8, pulls = schema.bool, unseen = schema.bool, waits = schema.bool, left = schema.u16 },
     -- 0x080E6820.
     update = function(me: Object)
         local l = me.lifecycle
@@ -156,8 +167,9 @@ wind.kind = new.kind {
 
 -- 0x080E68F8: a navi's wind (WindSoul's, 0x0800E108): none while its side's wind is an obstacle's (a Fan's); else of
 -- the navi's side, its first parameter 1 (it pulls, seen), not running while dimmed (its header flag 0x10 cleared),
--- registered as its side's wind, a navi's. (Its position is the spawner's registers.)
-function wind.navi(navi: Object): Object?
+-- registered as its side's wind, a navi's, whose last one ends. (Its position is the spawner's registers.) `spec`, where
+-- given: which way it blows (WindMan's), and the ticks it lasts, while the navi does.
+function wind.navi(navi: Object, spec: { pulls: boolean, ticks: number }?): Object?
     local slot = winds.of(navi.alliance)
     if slot.object ~= nil and slot.source == "obstacle" then
         return nil
@@ -168,9 +180,30 @@ function wind.navi(navi: Object): Object?
     end
     o.alliance = navi.alliance
     o.run_while_dimmed = false
-    state(o).pulls = true
+    local s = state(o)
+    s.pulls = spec == nil or spec.pulls
+    if spec then
+        s.left = spec.ticks
+        o.related1 = navi
+    end
     registry.set(winds.of, o, navi.alliance, "navi")
     return o
+end
+
+-- `navi`'s wind blows away from him.
+function wind.pushes(navi: Object): boolean
+    local slot = winds.of(navi.alliance)
+    return slot.object ~= nil and slot.source == "navi" and battle.player(navi.alliance) == navi and not state(slot.object).pulls
+end
+
+-- `side`'s wind ends, if a navi's blows: true if one did.
+function wind.stop(side: number): boolean
+    local slot = winds.of(side)
+    if slot.object == nil or slot.source ~= "navi" then
+        return false
+    end
+    slot.object:enter_destroy()
+    return true
 end
 
 return wind

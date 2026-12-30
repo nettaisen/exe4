@@ -252,6 +252,8 @@
 "gutsman/hammer/action" = 0x44
 "gutsman/punch/action" = 0x45
 "gutsman/machine_gun/action" = 0x46
+"windman/tornados/action" = 0x42
+"windman/propeller_bombs/action" = 0x41
 "guard_1/action" = 0x25
 "guard_2/action" = 0x25
 "guard_3/action" = 0x25
