@@ -43,7 +43,7 @@ local navi: NaviDef = {
         version = 0,
         actor_type = ActorType.player,
         ai_index = 7,
-        aura_anim = 0,
+        aura_anim = 1,
         chip_icons_at = { -1, -62 },
         status_mark = { 8, 62 },
     },

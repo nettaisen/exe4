@@ -1,0 +1,24 @@
+# EXE4's sprites made otherwise than its ROMs have them (docs/content.md, "Custom assets").
+
+# The Full Synchro aura: EXE5's (its sprite 14-16), whose rings are a navi's own by size and place, small ones and large.
+# EXE4's has MegaMan's alone, which is EXE5's first. Its other navis take the one of EXE5's navi nearest them in size
+# (their identities' `aura_anim`).
+[sprites.full_synchro_aura]
+file = "sprites/full_synchro_aura.png"
+frame = [80, 80]
+origin = [40, 66]
+animations = [
+    { frames = [1, 3, 1, 3, 1, 3, 1, 3, 1, 3, 1, 3], loop = true }, # 0: MegaMan
+    { frames = [1, 3, 1, 3, 1, 3, 1, 3, 1, 3, 1, 3], loop = true }, # 1: ProtoMan
+    { frames = [1, 3, 1, 3, 1, 3, 1, 3, 1, 3, 1, 3], loop = true }, # 2: GyroMan
+    { frames = [1, 3, 1, 3, 1, 3, 1, 3, 1, 3, 1, 3], loop = true }, # 3: SearchMan
+    { frames = [1, 3, 1, 3, 1, 3, 1, 3, 1, 3, 1, 3], loop = true }, # 4: NapalmMan
+    { frames = [1, 3, 1, 3, 1, 3, 1, 3, 1, 3, 1, 3], loop = true }, # 5: MagnetMan
+    { frames = [1, 3, 1, 3, 1, 3, 1, 3, 1, 3, 1, 3], loop = true }, # 6: Meddy
+    { frames = [1, 3, 1, 3, 1, 3, 1, 3, 1, 3, 1, 3], loop = true }, # 7: Colonel
+    { frames = [1, 3, 1, 3, 1, 3, 1, 3, 1, 3, 1, 3], loop = true }, # 8: ShadowMan
+    { frames = [1, 3, 1, 3, 1, 3, 1, 3, 1, 3, 1, 3], loop = true }, # 9: NumberMan
+    { frames = [1, 3, 1, 3, 1, 3, 1, 3, 1, 3, 1, 3], loop = true }, # 10: TomahawkMan
+    { frames = [1, 3, 1, 3, 1, 3, 1, 3, 1, 3, 1, 3], loop = true }, # 11: KnightMan
+    { frames = [1, 3, 1, 3, 1, 3, 1, 3, 1, 3, 1, 3], loop = true }, # 12: ToadMan
+]
