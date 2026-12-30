@@ -548,3 +548,6 @@
 "thunderman/cloud" = { pool = "attack", index = 0x6A }
 # JunkMan's junk (0x080DFD54).
 "junkman/junk" = { pool = "attack", index = 0x96, scratch_position = true }
+# The navis' charged moves' (navis/): MetalMan's blade (0x080DF128), NumberMan's ball (0x080CE840), JunkMan's press
+# (0x080E018C) and the hit behind its end (0x080E05F8), AquaMan's shot (0x080D12BC) and water gun (0x080D1944).
+"metalman/blade" = { pool = "attack", index = 0x8F, scratch_position = true }

@@ -248,6 +248,8 @@
 # ProtoSoul's B+Left special (weapon routine 0x6A's guard, 0x0800D3C0).
 "proto_soul/reflect/action" = 0x25
 "protoman/guard/action" = 0x25
+"metalman/blade/action" = 0x66
+"metalman/punch/action" = 0x68
 "roll/arrow/action" = 0x2D
 "gutsman/hammer/action" = 0x44
 "gutsman/punch/action" = 0x45
