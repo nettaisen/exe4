@@ -739,6 +739,8 @@ language = "zh-Hans"
 "protoman/wide_sword" = "宽剑"
 "roll/arrow" = "萝露之箭"
 "roll/barrier" = "防护罩"
+"gutsman/hammer" = "气力锤"
+"gutsman/punch" = "气力拳"
 
 [emotions]
 "full_synchro" = "完全同步"

@@ -739,6 +739,8 @@ language = "zh-Hant"
 "protoman/wide_sword" = "寬劍"
 "roll/arrow" = "蘿露之箭"
 "roll/barrier" = "防護罩"
+"gutsman/hammer" = "氣力鎚"
+"gutsman/punch" = "氣力拳"
 
 [emotions]
 "full_synchro" = "完全同步"

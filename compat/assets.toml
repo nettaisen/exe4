@@ -141,6 +141,7 @@ water_gun = "10-10"  # AquaMan's water gun: attack 0x33's init (0x080D3494)
 thunder_ball = "10-11"
 hockey_puck = "10-12"
 boomerang = "10-14"
+gutsman_shot = "10-15"  # GutsMan's machine gun's shot: the flying shot's row 5 (0x080CE5B0), and effect row 0x56 (0x080E1698) as it runs out
 sparkle = "10-17"  # Roll's warp sparkle and her heart's: effect row 0x2E (0x080E1698), 0x080C15F0, 0x080D7328
 heat_breath = "10-18"  # HeatBrth's fire: effect rows 0x38 and 0x39 (0x080E1698), attack 0x36 (0x080D3BF8, 0x080D3DEC)
 blizzard = "10-19"  # Blizzard's frost: effect rows 0x3A to 0x3C (0x080E1698), attack 0x36 (0x080D3BF8, 0x080D3CCA, 0x080D3DEC)

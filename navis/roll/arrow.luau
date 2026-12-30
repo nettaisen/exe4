@@ -12,7 +12,7 @@ local arrow = {}
 
 local AIM, SHOOT, STAND = 0x0, 0x4, 0x8
 local ANIM = 7
--- The flying shot's row 6 (0x080CE5B0): RollSoul's arrow at 4 pixels a tick, over its shadow. (Her story decoder takes
+-- The flying shot's row 6 (0x080CE5B0): RollSoul's arrow at 4 pixels a tick, lighting its panel. (Her story decoder takes
 -- a faster row at higher levels, 0x080EF770; EXE4.5's buttons always this one.)
 local ARROW = flying_shot.variant {
     is = collision.chip_destruction,
@@ -20,7 +20,7 @@ local ARROW = flying_shot.variant {
     element = Element.null,
     spark = sparks.chip_destruction,
     sprite = asset.sprite("roll_arrow"),
-    shadow = true,
+    highlight = true,
     range = 8,
     speed = 0x4_0000,
 }

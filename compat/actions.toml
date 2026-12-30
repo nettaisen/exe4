@@ -249,6 +249,9 @@
 "proto_soul/reflect/action" = 0x25
 "protoman/guard/action" = 0x25
 "roll/arrow/action" = 0x2D
+"gutsman/hammer/action" = 0x44
+"gutsman/punch/action" = 0x45
+"gutsman/machine_gun/action" = 0x46
 "guard_1/action" = 0x25
 "guard_2/action" = 0x25
 "guard_3/action" = 0x25
