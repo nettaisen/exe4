@@ -538,6 +538,5 @@
 # (0x080DB284), which start at their spawners' registers.
 "thunderman/clouds" = { pool = "actor", index = 0x33, scratch_position = true, scratch_panel = true }
 "thunderman/cloud" = { pool = "attack", index = 0x6A }
-"thunderman/bolt" = { pool = "attack", index = 0x6F, scratch_position = true }
 # JunkMan's junk (0x080DFD54).
 "junkman/junk" = { pool = "attack", index = 0x96, scratch_position = true }

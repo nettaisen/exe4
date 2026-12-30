@@ -333,7 +333,6 @@ curse = 0x141  # VDoll's curse starting: attack 0x7A's leaving (0x080DC9C6); Bug
 lightning = 0x143  # LigtNin's lightning striking: attack 0x8E's init (0x080DF05A)
 roll_warp = 0x145  # Roll warping out and away (0x080C16B2)
 justice_one = 0x146  # a meteor falling: attack 0x56 (0x080D86CE), EXE5's meteor's (0xC4); Duo's fist falling: attack 0x66's init (0x080DA2BA)
-thunderman_cloud = 0x148  # ThunderMan's cloud's thunder gathering: attack 0x6F (0x080DB3A0)
 gear = 0x149  # the gear stages' gear starting to roll (0x080DBF66)
 junkman_press = 0x14a  # JunkMan's press: action 0x6F (0x080F42C8)
 rage_roar = 0x14c  # the Elem chips' roar on their panel: action 0x60 (0x080EE390), EXE5's ElemRage's
