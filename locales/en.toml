@@ -777,6 +777,8 @@ language = "en"
 "gutsman/punch" = "Guts Punch"
 "windman/tornados" = "Tornados"
 "windman/propeller_bombs" = "Propeller Bombs"
+"searchman/scope_shots" = "Scope Shots"
+"searchman/seek_bombs" = "Seek Bombs"
 
 # The words of the battle's lettered pictures, by picture (docs/design/text-rendering.md §12): the enhanced graphics
 # draw them in the lettering font in the picture's place, in its look; the original graphics draw the pictures. A

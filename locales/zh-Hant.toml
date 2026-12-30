@@ -743,6 +743,8 @@ language = "zh-Hant"
 "gutsman/punch" = "氣力拳"
 "windman/tornados" = "龍捲風"
 "windman/propeller_bombs" = "螺旋槳炸彈"
+"searchman/scope_shots" = "瞄準射擊"
+"searchman/seek_bombs" = "搜索炸彈"
 
 [emotions]
 "full_synchro" = "完全同步"
