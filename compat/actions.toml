@@ -247,6 +247,7 @@
 "megaman/reflect/action" = 0x25
 # ProtoSoul's B+Left special (weapon routine 0x6A's guard, 0x0800D3C0).
 "proto_soul/reflect/action" = 0x25
+"protoman/guard/action" = 0x25
 "guard_1/action" = 0x25
 "guard_2/action" = 0x25
 "guard_3/action" = 0x25

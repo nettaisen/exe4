@@ -751,6 +751,8 @@ language = "ja"
 [weapons]
 "megaman/charged_shot" = "チャージショット"
 "megaman/cannon" = "キャノン"
+"protoman/long_sword" = "ロングソード"
+"protoman/wide_sword" = "ワイドソード"
 
 # The words of the battle's lettered pictures, by picture (en.toml says what this is): the Japanese ROMs' words. Those
 # the four ROMs of the game show alike are the English words in both languages (BATTLE START!, PAUSE, CUSTOM); the

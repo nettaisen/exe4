@@ -769,6 +769,8 @@ language = "en"
 [weapons]
 "megaman/charged_shot" = "Charged Shot"
 "megaman/cannon" = "Cannon"
+"protoman/long_sword" = "Long Sword"
+"protoman/wide_sword" = "Wide Sword"
 
 # The words of the battle's lettered pictures, by picture (docs/design/text-rendering.md §12): the enhanced graphics
 # draw them in the lettering font in the picture's place, in its look; the original graphics draw the pictures. A

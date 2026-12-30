@@ -735,6 +735,8 @@ language = "zh-Hant"
 [weapons]
 "megaman/charged_shot" = "集氣彈"
 "megaman/cannon" = "加農砲"
+"protoman/long_sword" = "長劍"
+"protoman/wide_sword" = "寬劍"
 
 [emotions]
 "full_synchro" = "完全同步"
