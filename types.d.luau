@@ -120,11 +120,15 @@ export type Exe4NaviFields = {
     charge_glow: { number },
 }
 
--- A navi's state (the rules' `navi_state`, rules/init): JunkMan's junk (navis/junkman/junk).
+-- A navi's state (the rules' `navi_state`, rules/init): JunkMan's junk (navis/junkman/junk), NumberMan's balls
+-- (navis/numberman/balls) and AquaMan's water guns (navis/aquaman/water_gun).
 export type NaviState = {
     junk_wait: number,
     junk_rows: { boolean },
     junk_last: { number },
+    weak_ball_row: number,
+    water_guns: { Object? },
+    one_water_gun: boolean,
 }
 
 -- The names the game defines, as value tables (docs/design/scripting.md §2.1): what its rules, builds and root

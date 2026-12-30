@@ -250,6 +250,8 @@
 "protoman/guard/action" = 0x25
 "metalman/blade/action" = 0x66
 "metalman/punch/action" = 0x68
+"numberman/die/action" = 0x50
+"numberman/balls/action" = 0x4E
 "roll/arrow/action" = 0x2D
 "gutsman/hammer/action" = 0x44
 "gutsman/punch/action" = 0x45

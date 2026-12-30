@@ -3,12 +3,14 @@
 -- EXE4.5, whose player's buttons run him in EXE4's own code (docs/design/exe4-navis.md). From EXE4's tables by navi:
 -- his battle sprite (08-08, 0x08017F98), his element (none: his enemy record's), his move lag (4 for every navi a
 -- player operates, 0x0800C3ED), his banners (0x08008548), his palettes a version (0x0800B9B1) and his identity. He
--- wears his face (his init, 0x0800DC18: actor #0x5C at +0x74); an image of him doesn't.
+-- wears his face (his init, 0x0800DC18: actor #0x5C at +0x74); an image of him doesn't. He charges his die (./die)
+-- or his number balls (./balls).
 
 local buster = require("./megaman/weapons/buster")
-local charges = require("./placeholder_charges")
 local face = require("../chips/numberman/face")
 local other_navi = require("./other_navi")
+local die = require("@self/die")
+local balls = require("@self/balls")
 local numberman_sprite = asset.sprite("numberman")
 
 local navi: NaviDef = {
@@ -19,7 +21,7 @@ local navi: NaviDef = {
     move_lag = { 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4 },
     palette_step = 1,
     banners = { win = asset.banner("numberman_win"), lose = asset.banner("numberman_deleted") },
-    weapons = { buster = buster.weapon, charge_shot = charges.first, second_charge_shot = charges.second },
+    weapons = { buster = buster.weapon, charge_shot = die.weapon, second_charge_shot = balls.weapon },
     fresh = { hp = 100, mega_level = 5, giga_level = 1 },
     held_flame = { -10, 25 },
     shield = { 16, 0 },

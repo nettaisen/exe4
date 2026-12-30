@@ -226,6 +226,12 @@ local rules: Rules = {
         junk_wait = schema.u32,
         junk_rows = schema.array(schema.bool, 3),
         junk_last = schema.array(schema.u8, 3),
+        -- The row NumberMan's last weak ball rolled on (navis/numberman/balls: +0x07; 0: none yet).
+        weak_ball_row = schema.u8,
+        -- AquaMan's water guns that stand (navis/aquaman/water_gun: +0x6C, +0x70), and that his next are one, not two
+        -- (+0x60).
+        water_guns = schema.array(schema.object, 2),
+        one_water_gun = schema.bool,
     },
     -- Its own actions, which reach its state: the souls' changes and the revert (./souls).
     actions = souls.actions,
