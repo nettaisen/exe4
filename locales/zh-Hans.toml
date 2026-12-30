@@ -732,6 +732,10 @@ language = "zh-Hans"
 "tournament_battle" = "锦标赛战斗"
 "final_battle" = "VS 迪欧"
 
+[weapons]
+"megaman/charged_shot" = "集气弹"
+"megaman/cannon" = "加农炮"
+
 [emotions]
 "full_synchro" = "完全同步"
 "angry" = "愤怒"

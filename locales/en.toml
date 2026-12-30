@@ -764,6 +764,12 @@ language = "en"
 "tournament_battle" = "Tournament Battle"
 "final_battle" = "vs Duo"
 
+# The charged moves of a navi with two (X and Y switch between them), by weapon: the battle shows its player the one
+# that is on.
+[weapons]
+"megaman/charged_shot" = "Charged Shot"
+"megaman/cannon" = "Cannon"
+
 # The words of the battle's lettered pictures, by picture (docs/design/text-rendering.md §12): the enhanced graphics
 # draw them in the lettering font in the picture's place, in its look; the original graphics draw the pictures. A
 # picture with no words here (the Program Advance's logo) stays a picture. A banner's are `banner.` and its asset name,

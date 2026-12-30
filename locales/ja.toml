@@ -748,6 +748,10 @@ language = "ja"
 "tournament_battle" = "トーナメントバトル"
 "final_battle" = "VS デューオ"
 
+[weapons]
+"megaman/charged_shot" = "チャージショット"
+"megaman/cannon" = "キャノン"
+
 # The words of the battle's lettered pictures, by picture (en.toml says what this is): the Japanese ROMs' words. Those
 # the four ROMs of the game show alike are the English words in both languages (BATTLE START!, PAUSE, CUSTOM); the
 # navis' names in the banners, the Program Advance's, the waiting label and the help pictures' words are the Japanese

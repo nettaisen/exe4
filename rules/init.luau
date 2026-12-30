@@ -5,6 +5,7 @@
 -- it can, each one an entry of exe4-map.md §18, which lists what is still to port.
 
 local auto_battle = require("@self/auto_battle")
+local charge_switch = require("@self/charge_switch")
 local dark_chips = require("@self/dark_chips")
 local folder = require("@self/folder")
 local fresh_stats = require("@self/fresh_stats")
@@ -210,13 +211,12 @@ local rules: Rules = {
             custom = soul_custom.SOUL_CUSTOM,
         },
         -- What the original has by the navi's number (NaviStats +0x23), each navi's own (types.d.luau's
-        -- `Exe4NaviFields`): offsets in pixels, ahead and up; and the charged move X and Y switch to (./charge_switch).
+        -- `Exe4NaviFields`): offsets in pixels, ahead and up.
         navi = {
             held_flame = schema.array(schema.i8, 2),
             shield = schema.array(schema.i8, 2),
             barrier = schema.array(schema.i8, 2),
             aura = schema.array(schema.i8, 2),
-            second_charge = schema.weapon,
         },
     },
     -- The junk that comes down beside JunkMan (navis/junkman/junk): the ticks until the next (+0x64), the rows of his
@@ -300,6 +300,8 @@ local rules: Rules = {
         cut_in_barred = light_dark.cut_in_barred,
         -- A soul's turns, counted as a custom screen is asked for (./souls).
         custom_requested = souls.custom_requested,
+        -- The other navis' two charged moves (./charge_switch).
+        charge_switch = charge_switch,
         -- Light and dark MegaMan (./light_dark): his palette.
         navi_palette = light_dark.navi_palette,
         -- The dark soul (./souls/dark): a dark MegaMan whose HP a hit empties holds and changes into it; in it, the

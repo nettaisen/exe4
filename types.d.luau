@@ -116,9 +116,6 @@ export type Exe4NaviFields = {
     -- Where a barrier's visual sits on him (0x080E2572), and an aura's (0x080E2558).
     barrier: { number },
     aura: { number },
-    -- The charged move X and Y switch to, his other being his `weapons.charge_shot` (rules/charge_switch). MegaMan has
-    -- none.
-    second_charge: Weapon?,
 }
 
 -- A navi's state (the rules' `navi_state`, rules/init): JunkMan's junk (navis/junkman/junk).

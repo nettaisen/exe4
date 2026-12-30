@@ -732,6 +732,10 @@ language = "zh-Hant"
 "tournament_battle" = "錦標賽戰鬥"
 "final_battle" = "VS 迪歐"
 
+[weapons]
+"megaman/charged_shot" = "集氣彈"
+"megaman/cannon" = "加農砲"
+
 [emotions]
 "full_synchro" = "完全同步"
 "angry" = "憤怒"
