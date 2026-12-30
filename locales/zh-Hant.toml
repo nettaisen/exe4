@@ -733,6 +733,8 @@ language = "zh-Hant"
 "final_battle" = "VS 迪歐"
 
 [weapons]
+"windman/fan" = "抽風機"
+"windman/wind" = "突風"
 "megaman/charged_shot" = "集氣彈"
 "megaman/cannon" = "加農砲"
 "protoman/long_sword" = "長劍"

@@ -765,9 +765,11 @@ language = "en"
 "final_battle" = "vs Duo"
 
 # The charged moves of a navi with two (X and Y switch between them), by weapon: the battle shows its player the one
-# that is on. The names are EXE4.5's of its commands, where it has the move; Wide Sword is the chip's, and the rest are
+# that is on; and of a navi with two B+Left specials (WindMan's: Y). The names are EXE4.5's of its commands, where it has the move; Wide Sword is the chip's, and the rest are
 # ours: Guts Punch, Tornados, Prop Bombs, Seek Bombs, Fire Tower, Thunder Bolt, Number Balls, Water Gun.
 [weapons]
+"windman/fan" = "Fan"
+"windman/wind" = "Wind"
 "megaman/charged_shot" = "Charged Shot"
 "megaman/cannon" = "Cannon"
 "protoman/long_sword" = "Long Sword"

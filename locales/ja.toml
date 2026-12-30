@@ -749,6 +749,8 @@ language = "ja"
 "final_battle" = "VS デューオ"
 
 [weapons]
+"windman/fan" = "スイコミ"
+"windman/wind" = "トップウ"
 "megaman/charged_shot" = "チャージショット"
 "megaman/cannon" = "キャノン"
 "protoman/long_sword" = "ロングソード"

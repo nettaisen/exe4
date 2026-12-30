@@ -130,7 +130,6 @@ export type NaviState = {
     weak_ball_row: number,
     water_guns: { Object? },
     one_water_gun: boolean,
-    wind_pushes: boolean,
 }
 
 -- The names the game defines, as value tables (docs/design/scripting.md §2.1): what its rules, builds and root
