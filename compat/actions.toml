@@ -252,6 +252,7 @@
 "metalman/punch/action" = 0x68
 "numberman/die/action" = 0x50
 "numberman/balls/action" = 0x4E
+"junkman/press/action" = 0x6F
 "roll/arrow/action" = 0x2D
 "gutsman/hammer/action" = 0x44
 "gutsman/punch/action" = 0x45
