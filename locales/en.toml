@@ -765,7 +765,8 @@ language = "en"
 "final_battle" = "vs Duo"
 
 # The charged moves of a navi with two (X and Y switch between them), by weapon: the battle shows its player the one
-# that is on.
+# that is on. The names are EXE4.5's of its commands, where it has the move; Wide Sword is the chip's, and the rest are
+# ours: Guts Punch, Tornados, Prop Bombs, Seek Bombs, Fire Tower, Thunder Bolt, Number Balls, Water Gun.
 [weapons]
 "megaman/charged_shot" = "Charged Shot"
 "megaman/cannon" = "Cannon"
@@ -773,25 +774,25 @@ language = "en"
 "protoman/wide_sword" = "Wide Sword"
 "metalman/metal_blade" = "Metal Blade"
 "metalman/metal_fist" = "Metal Fist"
-"numberman/die" = "Number Die"
+"numberman/die" = "Dice Bomb"
 "numberman/number_balls" = "Number Balls"
 "junkman/press" = "Junk Press"
 "junkman/poltergeist" = "Poltergeist"
-"aquaman/shot" = "Aqua Shot"
+"aquaman/shot" = "Aqua Hose"
 "aquaman/water_gun" = "Water Gun"
-"woodman/wood_tower" = "Wood Tower"
-"woodman/leaves" = "Leaf Shot"
+"woodman/wood_tower" = "Death Forest"
+"woodman/leaves" = "Seed Gun"
 "roll/arrow" = "Roll Arrow"
 "roll/barrier" = "Barrier"
 "gutsman/hammer" = "Guts Hammer"
 "gutsman/punch" = "Guts Punch"
 "windman/tornados" = "Tornados"
 "windman/propeller_bombs" = "Prop Bombs"
-"searchman/scope_shots" = "Scope Shots"
+"searchman/scope_shots" = "Scope Gun"
 "searchman/seek_bombs" = "Seek Bombs"
-"fireman/flamethrower" = "Flamethrower"
+"fireman/flamethrower" = "Fire Arm"
 "fireman/tower" = "Fire Tower"
-"thunderman/lightning" = "Lightning"
+"thunderman/lightning" = "Thunder Ball"
 "thunderman/bolt" = "Thunder Bolt"
 
 # The words of the battle's lettered pictures, by picture (docs/design/text-rendering.md §12): the enhanced graphics
