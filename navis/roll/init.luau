@@ -3,10 +3,11 @@
 -- whose player's buttons run her in EXE4's own code (docs/design/exe4-navis.md). From EXE4's tables by navi: her battle
 -- sprite (08-01, 0x08017F98), her element (none: her enemy record's), her move lag (4 for every navi a player operates,
 -- 0x0800C3ED), her banners (0x08008548), her palettes a version (0x0800B9B1) and her identity. She wears nothing and
--- has no hook of her own.
+-- has no hook of her own. She charges her arrow (./arrow) or a barrier (./barrier).
 
+local arrow = require("@self/arrow")
+local barrier = require("@self/barrier")
 local buster = require("./megaman/weapons/buster")
-local charges = require("./placeholder_charges")
 local other_navi = require("./other_navi")
 local roll_sprite = asset.sprite("roll")
 
@@ -18,12 +19,13 @@ local navi: NaviDef = {
     move_lag = { 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4 },
     palette_step = 2,
     banners = { win = asset.banner("roll_win"), lose = asset.banner("roll_deleted") },
-    weapons = { buster = buster.weapon, charge_shot = charges.first, second_charge_shot = charges.second },
+    weapons = { buster = buster.weapon, charge_shot = arrow.weapon, second_charge_shot = barrier.weapon },
     fresh = { hp = 100, mega_level = 5, giga_level = 1 },
     held_flame = { -13, 36 },
     shield = { 16, 6 },
     barrier = { 0, 8 },
     aura = { 0, 8 },
+    charge_glow = { 0, 8 },
     post_init = function(navi: Object)
         other_navi.set_body_damage(navi)
     end,

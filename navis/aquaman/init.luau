@@ -25,6 +25,7 @@ local navi: NaviDef = {
     shield = { 20, 0 },
     barrier = { 0, 0 },
     aura = { 0, 0 },
+    charge_glow = { 0, -10 },
     post_init = function(navi: Object)
         other_navi.set_body_damage(navi)
         navi.related2 = spout.spawn(navi)

@@ -24,6 +24,7 @@ local navi: NaviDef = {
     shield = { 24, 0 },
     barrier = { 0, 0 },
     aura = { 0, 6 },
+    charge_glow = { 0, 0 },
     post_init = function(navi: Object)
         other_navi.set_body_damage(navi)
     end,

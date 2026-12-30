@@ -4,8 +4,8 @@
 -- 0x0800BD88; the navi its first related). It glows for the source charging as it came, and goes (forgetting the
 -- navi's link) once the navi charges another source or its charge's level drops to none. Its animation is the level's:
 -- 0 charging, 2 full (EXE4's levels 1 and 3, less one). Every console hears it come (0x71) and the charge fill (0x72).
--- It sits on its navi: on its position, offset by its navi's row of 0x080E2274 (by NaviStats +0x23), MegaMan's (row 0)
--- by none; EXE4's content has no other navi.
+-- It sits on its navi: on its position, offset by its navi's row of 0x080E2274 (its `charge_glow`: pixels right, on
+-- either side, and up).
 
 local visibility = require("@exelib/visibility")
 
@@ -48,7 +48,8 @@ local function tick(me: Object)
     if anim ~= before and anim == 2 then
         battle.play_sound(CHARGED)
     end
-    me.pos = navi.pos
+    local at, p = (battle.navi(me.alliance).navi :: Exe4NaviFields).charge_glow, navi.pos
+    me.pos = Vec3.new(p.x + at[1] * 0x1_0000, p.y, p.z + at[2] * 0x1_0000)
     me:update_sprite()
 end
 

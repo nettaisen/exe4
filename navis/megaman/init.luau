@@ -48,6 +48,7 @@ local navi: NaviDef = {
     shield = { 16, 0 },
     barrier = { 0, 0 },
     aura = { 0, 0 },
+    charge_glow = { 0, 0 },
     fresh = { hp = 100, mega_level = 5, giga_level = 1 },
     -- His forms (he is MegaMan: the rules ask whether a navi has them where the original asks whether it is
     -- MegaMan), and so his faces are his forms' (forms/base's `mugshot`): the souls Double Soul gives, in their

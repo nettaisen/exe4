@@ -217,6 +217,7 @@ local rules: Rules = {
             shield = schema.array(schema.i8, 2),
             barrier = schema.array(schema.i8, 2),
             aura = schema.array(schema.i8, 2),
+            charge_glow = schema.array(schema.i8, 2),
         },
     },
     -- The junk that comes down beside JunkMan (navis/junkman/junk): the ticks until the next (+0x64), the rows of his

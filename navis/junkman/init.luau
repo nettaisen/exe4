@@ -26,6 +26,7 @@ local navi: NaviDef = {
     shield = { 28, 0 },
     barrier = { 3, 0 },
     aura = { 3, 8 },
+    charge_glow = { 0, 0 },
     post_init = function(navi: Object)
         other_navi.set_body_damage(navi)
         navi.sprite.shadow = Shadow.with_sprite

@@ -116,6 +116,8 @@ export type Exe4NaviFields = {
     -- Where a barrier's visual sits on him (0x080E2572), and an aura's (0x080E2558).
     barrier: { number },
     aura: { number },
+    -- Where his charge glows (0x080E2274), its first pixels right on either side.
+    charge_glow: { number },
 }
 
 -- A navi's state (the rules' `navi_state`, rules/init): JunkMan's junk (navis/junkman/junk).

@@ -737,6 +737,8 @@ language = "zh-Hant"
 "megaman/cannon" = "加農砲"
 "protoman/long_sword" = "長劍"
 "protoman/wide_sword" = "寬劍"
+"roll/arrow" = "蘿露之箭"
+"roll/barrier" = "防護罩"
 
 [emotions]
 "full_synchro" = "完全同步"
