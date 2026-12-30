@@ -1,8 +1,10 @@
 --!strict
 -- The junk that comes down beside JunkMan all through the fight (his part of each tick, 0x0800E03E: 0x080C94AE):
--- every 30 ticks, a piece in his second column (attack #0x96, 0x080DFD54), in a row that holds none, which stands 21
+-- every 120 ticks, a piece in his second column (attack #0x96, 0x080DFD54), in a row that holds none, which stands 21
 -- ticks and then slides toward the other side until it is off the field. A hit breaks it loose: slower, with 10 HP,
--- until they are gone. (What each row and wait is, a navi's state: `NaviState`, types.d.luau.)
+-- until they are gone. Its strength is EXE4.5's, whose code is this one but for that (0x0800EA9C, 0x0808DD9A): 10
+-- damage that can't counter, not 20 a level, and every 120 ticks, not 30. (What each row and wait is, a navi's state:
+-- `NaviState`, types.d.luau.)
 
 local collision = require("../../rules/collision")
 local panels = require("@exelib/panels")
@@ -24,9 +26,10 @@ local BURST, BROKEN = asset.sound("hit_bomb_1"), asset.sound("damage")
 local DOWN, SLIDES = asset.sound("tops"), asset.sound("wood_strike")
 local HIT_MOD: HitModifier = { flinch = true, flash = true }
 
--- The ticks between two pieces (0x080C9570: 30 whatever his level's tier; 120 under event flag 0x1187 and in the
--- operated mode, 0x080C94E8), and the damage a level with its hit parameter (0x080F4400's third row).
-local EVERY, DAMAGE, HIT_PARAMETER = 30, 20, 0x1E
+-- EXE4.5's: the ticks between two pieces (its 0x0808DDD4: always, as EXE4's operated mode, 0x080C94E8), and the damage
+-- word (its 0x0800EABA: 0x0080000A).
+local EVERY = 120
+local DAMAGE = damage_word.of { amount = 10, counter = 0, cant_counter = true }
 -- Whether it comes down again in the row of the third last piece, by a draw's low four bits (0x080C9578).
 local SAME_ROW = {
     true, false, true, true, true, true, false, true, false, true, true, true, true, false, true, true,
@@ -187,10 +190,7 @@ local function drop(navi: Object, row: number)
     end
     o.panel_x, o.panel_y = if navi.alliance == 0 then 2 else 5, row
     o.alliance = navi.alliance
-    o.damage_word = damage_word.of {
-        amount = DAMAGE * battle.navi(navi.alliance).navi_variant,
-        counter = HIT_PARAMETER,
-    }
+    o.damage_word = DAMAGE
     o.related1 = navi
     o.run_while_dimmed = true
     -- (Its row, whatever panel it slides over; its rows are his state's.)

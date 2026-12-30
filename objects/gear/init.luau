@@ -155,11 +155,8 @@ local function tick(me: Object)
         end
         action(me)
     end
-    -- (MetalMan's own, mode 2, has a slot in his actor data, 0x080C7C74, which it clears as it goes, 0x080DBEC8, and
-    -- an empty slot ends it here, 0x080DBE88: gone, without a last collision. No other gear has one.)
-    if state(me).mode == 2 and me.lifecycle == Lifecycle.destroy then
-        return
-    end
+    -- (A spawner's slot, 0x080C7C74's, would end it here when cleared, and it clears the slot as it goes: 0x080DBE88,
+    -- 0x080DBEC8; a stage's gear has none.)
     me:update_sprite()
     if me.visible then
         field.highlight(me.panel_x, me.panel_y)
