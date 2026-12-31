@@ -29,6 +29,8 @@ local navi: NaviDef = {
         second_charge_shot = swords.wide_sword,
         back_special = guard.weapon,
     },
+    -- The version whose saves own its soul (rules/builds' groups).
+    version = Version.bluemoon,
     fresh = { hp = 100, mega_level = 5, giga_level = 1 },
     held_flame = { -7, 27 },
     shield = { 16, 0 },

@@ -701,6 +701,7 @@ language = "zh-Hans"
 "light_dark.dark" = "黑暗"
 
 [rulesets]
+"category.navi" = "领航员"
 "category.folder" = "芯片"
 "category.navicust_programs" = "个人化装置"
 "category.patch_cards" = "改造卡"

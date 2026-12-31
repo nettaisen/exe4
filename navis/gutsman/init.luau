@@ -21,6 +21,8 @@ local navi: NaviDef = {
     palette_step = 1,
     banners = { win = asset.banner("gutsman_win"), lose = asset.banner("gutsman_deleted") },
     weapons = { buster = buster.weapon, charge_shot = quake.weapon, second_charge_shot = punch.weapon },
+    -- The version whose saves own its soul (rules/builds' groups).
+    version = Version.redsun,
     fresh = { hp = 100, mega_level = 5, giga_level = 1 },
     held_flame = { -4, 27 },
     shield = { 24, 0 },

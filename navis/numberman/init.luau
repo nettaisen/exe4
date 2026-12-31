@@ -22,6 +22,8 @@ local navi: NaviDef = {
     palette_step = 1,
     banners = { win = asset.banner("numberman_win"), lose = asset.banner("numberman_deleted") },
     weapons = { buster = buster.weapon, charge_shot = die.weapon, second_charge_shot = balls.weapon },
+    -- The version whose saves own its soul (rules/builds' groups).
+    version = Version.bluemoon,
     fresh = { hp = 100, mega_level = 5, giga_level = 1 },
     held_flame = { -10, 25 },
     shield = { 16, 0 },

@@ -4,13 +4,14 @@
 -- docs/design/versions.md §2.3). The simulation reads none of it: a ruleset says which builds may play a match, never
 -- how its rounds play. A category is a fact of the setup (../init.luau's `setup`) that names definitions, by the fact's
 -- name; what it ranges over is the fact's type's. The groups a ruleset offers as quick choices and holds a build to are
--- the versions (./builds), each with what it states that the other doesn't (its six souls and five Giga chips; Duo is
--- both's). EXE4 has no navi but MegaMan, so no category of navis. Names are the locales' ([rulesets],
+-- the versions (./builds), each with what it states that the other doesn't (its six souls, their six navis
+-- and its five Giga chips; Duo and MegaMan are both's). Names are the locales' ([rulesets],
 -- `category.<fact>`, `limit.<name>`, `preset.<id>`).
 
 return {
     -- In the order a ruleset's page lists them.
     categories = {
+        { fact = "navi" },
         { fact = "folder" },
         { fact = "navicust_programs" },
         { fact = "patch_cards" },
@@ -21,14 +22,15 @@ return {
         { fact = "auto_battle_places", classes = { program_advance = true } },
     },
     -- The limits a ruleset may change, in the order its page lists them: each by the name the rules ask it by
-    -- (`battle.limit`: @exelib/folder_rules), with the most a ruleset may set it to and the number its page first
+    -- (`battle.limit`: @exelib/folder_rules), the category
+    -- whose page has it, the most a ruleset may set it to and the number its page first
     -- offers (`start`: the rules' own, where that is one number). A ruleset leaves a limit the rules' own, sets a
     -- number of its own up to that, or lifts it; a build's checks hold it to them (`build_check`), a match's don't.
     limits = {
-        { name = "copies", most = 30, start = 4 },
-        { name = "mega", most = 30, start = 5 },
-        { name = "giga", most = 30, start = 1 },
-        { name = "regular_memory", most = 99, start = 50 },
+        { name = "copies", category = "folder", most = 30, start = 4 },
+        { name = "mega", category = "folder", most = 30, start = 5 },
+        { name = "giga", category = "folder", most = 30, start = 1 },
+        { name = "regular_memory", category = "folder", most = 99, start = 50 },
     },
     -- The rulesets ready-made, the first a player's and a new lobby's until they pick another. `versions`: whether each
     -- build must be one version's (`one_per_build`: what it holds of the versions' own things all one's) or `mixed`;

@@ -29,6 +29,8 @@ local navi: NaviDef = {
         back_special = gale.fan,
         second_back_special = gale.wind,
     },
+    -- The version whose saves own its soul (rules/builds' groups).
+    version = Version.redsun,
     fresh = { hp = 100, mega_level = 5, giga_level = 1 },
     held_flame = { -10, 34 },
     shield = { 14, 16 },

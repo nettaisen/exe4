@@ -30,6 +30,8 @@ local navi: NaviDef = {
         charge_shot = flamethrower.weapon,
         second_charge_shot = tower.weapon,
     },
+    -- The version whose saves own its soul (rules/builds' groups).
+    version = Version.redsun,
     fresh = { hp = 100, mega_level = 5, giga_level = 1 },
     held_flame = { -10, 30 },
     shield = { 16, 0 },

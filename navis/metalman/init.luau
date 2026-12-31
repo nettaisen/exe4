@@ -23,6 +23,8 @@ local navi: NaviDef = {
     palette_step = 2,
     banners = { win = asset.banner("metalman_win"), lose = asset.banner("metalman_deleted") },
     weapons = { buster = metal_buster.weapon, charge_shot = blade.weapon, second_charge_shot = punch.weapon },
+    -- The version whose saves own its soul (rules/builds' groups).
+    version = Version.bluemoon,
     fresh = { hp = 100, mega_level = 5, giga_level = 1 },
     held_flame = { -7, 34 },
     shield = { 16, 6 },

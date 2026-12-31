@@ -728,6 +728,7 @@ language = "en"
 # The rulesets' words (rules/rulesets): each category by its fact and each ready-made ruleset by its id,
 # for the lobby and a ruleset's page. Ours.
 [rulesets]
+"category.navi" = "Navis"
 "category.folder" = "Chips"
 "category.navicust_programs" = "NaviCust"
 "category.patch_cards" = "Patch cards"
